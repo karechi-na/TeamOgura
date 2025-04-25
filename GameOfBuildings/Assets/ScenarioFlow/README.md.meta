@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 48cf661545bed744c88872243d511812
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 277843
+  packageName: ScenarioFlow
+  packageVersion: 1.1.0
+  assetPath: Assets/ScenarioFlow/README.md
+  uploadId: 659493
