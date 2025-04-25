@@ -931,12 +931,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rb: {fileID: 1446795150}
+  defaultScele: {x: 1, y: 1, z: 1}
   PlayerTransform: {fileID: 1446795149}
   defaultTransform: {fileID: 1446795149}
   CameraTransform: {fileID: 1938066709}
   layerMask:
     serializedVersion: 2
     m_Bits: 0
+  returnDelay: 5
   playerScale: {x: 0, y: 0, z: 0}
   moveSpeed: 8
   maxDistance: 100
