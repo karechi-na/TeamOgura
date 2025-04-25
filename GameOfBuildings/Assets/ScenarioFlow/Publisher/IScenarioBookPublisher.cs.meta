@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: cfd8432f317ebad47a5344d7c69e940f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 277843
+  packageName: ScenarioFlow
+  packageVersion: 1.1.0
+  assetPath: Assets/ScenarioFlow/Publisher/IScenarioBookPublisher.cs
+  uploadId: 659493

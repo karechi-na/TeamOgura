@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5df09d124d9a871458b5a26fa57a4677
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 277843
+  packageName: ScenarioFlow
+  packageVersion: 1.1.0
+  assetPath: Assets/ScenarioFlow/ScenarioFlow.asmdef
+  uploadId: 659493

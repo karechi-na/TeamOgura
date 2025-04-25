@@ -1,20 +1,38 @@
+using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 using UnityEngine.UIElements;
+//しゃがむ情報をプレイヤーに移す
+//わからなかったらメンバーに聞く
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private Rigidbody rb;
 
-    [SerializeField] private Transform PlayerTran;
+    [SerializeField] private Transform PlayerTransform;
 
-    [SerializeField] private Transform CameraTran;
+    [SerializeField] private Transform CameraTransform;
 
     [SerializeField] private LayerMask layerMask;
 
-    public float moveSpeed = 10f;
-    public float maxDistance = 100f;
+    public static PlayerController instance;
+
+    public float moveSpeed = 10.0f;
+    public float maxDistance = 100.0f;
+    public bool playerSquat;
+    //bool isSquat=false;
 
     private bool isGrounded;
+
+    public void Awake()//オブジェクトの初期化
+    {
+        instance = this;
+    }
+
+    private void Start()
+    {
+        playerSquat = false;
+        //cameraController = FindObjectOfType<CameraController>();
+    }
 
     void Update()
     {
@@ -44,7 +62,55 @@ public class PlayerController : MonoBehaviour
         {
             transform.forward = movement;
         }
+
+        moveSpeed = 8f;
+
+        if (Input.GetKey(KeyCode.LeftControl))
+        {
+            playerSquat = true;//しゃがんでいる
+            Vector3 playerScale = PlayerTransform.localScale;
+            playerScale.y -= 1.0f;
+            //playerScale=new Vector3(playerScale.x, 1.0f, playerScale.z);
+            //PlayerTransform.localScale -= Vector3.Up * 0.5f;
+            Debug.Log(playerSquat);
+            if(playerSquat )
+            {
+                moveSpeed = 8f;
+            }
+        }
+        else
+        {
+            playerSquat = false;
+            Debug.Log(playerSquat);
+            if (Input.GetKey(KeyCode.LeftShift))
+            {
+                playerSquat = false;
+                moveSpeed = 15f;
+                //Debug.Log(moveSpeed);
+
+            }
+        }
+
+        //if (cameraController != null)
+        //{
+        //    if (cameraController.isSquat)
+        //    {
+        //        playerSquat = true;
+        //        moveSpeed = 8f;
+        //        Debug.Log(moveSpeed);
+        //    }
+
+
+        //}
+        //else if (cameraController != null)
+        //{
+        //    if(!playerSquat)
+        //    {
+        //        
+        //    }
+        //}
     }
+
 
     //private void OnCollisionEnter(Collision collision)
     //{
