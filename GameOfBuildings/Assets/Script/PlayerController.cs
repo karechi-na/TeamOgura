@@ -9,12 +9,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Rigidbody rb;
 
     [SerializeField] private Transform PlayerTransform;
+    [SerializeField] private Transform defaultTransform;
 
     [SerializeField] private Transform CameraTransform;
 
     [SerializeField] private LayerMask layerMask;
 
     public static PlayerController instance;
+    public Vector3 playerScale;
 
     public float moveSpeed = 10.0f;
     public float maxDistance = 100.0f;
@@ -31,6 +33,7 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         playerSquat = false;
+        //Vector3 playerDefaultScele = defaultTransform.localScale;
         //cameraController = FindObjectOfType<CameraController>();
     }
 
@@ -68,28 +71,32 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftControl))
         {
             playerSquat = true;//ÇµÇ·Ç™ÇÒÇ≈Ç¢ÇÈ
-            Vector3 playerScale = PlayerTransform.localScale;
-            playerScale.y -= 1.0f;
+            
             //playerScale=new Vector3(playerScale.x, 1.0f, playerScale.z);
             //PlayerTransform.localScale -= Vector3.Up * 0.5f;
             Debug.Log(playerSquat);
             if(playerSquat )
             {
+                playerScale = PlayerTransform.localScale;
+                playerScale.y = Mathf.Max(1.0f, playerScale.y - 1.0f); // y=0.1ñ¢ñûÇ…Ç»ÇÁÇ»Ç¢ÇÊÇ§Ç…êßå¿
+                PlayerTransform.localScale = playerScale;
                 moveSpeed = 8f;
+                Debug.Log(playerScale);
+            }
+            if (!playerSquat)
+            {
+                playerScale= defaultTransform.localScale;
             }
         }
         else
         {
             playerSquat = false;
             Debug.Log(playerSquat);
-            if (Input.GetKey(KeyCode.LeftShift))
-            {
-                playerSquat = false;
-                moveSpeed = 15f;
-                //Debug.Log(moveSpeed);
-
-            }
+            
+            
         }
+
+
 
         //if (cameraController != null)
         //{
