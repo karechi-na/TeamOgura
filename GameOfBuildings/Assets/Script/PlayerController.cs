@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem.iOS;
 using UnityEngine.UIElements;
 using DG.Tweening;
-//‚µ‚á‚ª‚Şî•ñ‚ğƒvƒŒƒCƒ„[‚ÉˆÚ‚·
-//‚í‚©‚ç‚È‚©‚Á‚½‚çƒƒ“ƒo[‚É•·‚­
+//ï¿½ï¿½ï¿½á‚ªï¿½Şï¿½ï¿½ï¿½ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ÉˆÚ‚ï¿½
+//ï¿½í‚©ï¿½ï¿½È‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½çƒï¿½ï¿½ï¿½oï¿½[ï¿½É•ï¿½ï¿½ï¿½
 
 public class PlayerController : MonoBehaviour
 {
@@ -17,20 +17,29 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform CameraTransform;
 
     [SerializeField] private LayerMask layerMask;
-    [SerializeField] private float returnDelay = 0.0f;   // Œ³‚É–ß‚·‚Ü‚Å‚Ì•b”
+
+    //[SerializeField] float speed = 10.0f;
+    [SerializeField] float maxStamina = 10.0f;
+    [SerializeField] float stamina = 10.0f;
+    //private float stamina;
+    //private float currentSpeed;
+    private bool canDash = false;
+
 
 
     public static PlayerController instance;
     public Vector3 playerScale/*= defaultTransform.localScale*/;
 
-    public float moveSpeed = 10.0f;
+    [SerializeField]public float defaultMoveSpeed = 10.0f;
+    [SerializeField]public float maxMoveSpeed = 30.0f;
+    [SerializeField]public float speed;
     public float maxDistance = 100.0f;
     public bool playerSquat;
     //bool isSquat=false;
     
     private bool isGrounded;
 
-    public void Awake()//ƒIƒuƒWƒFƒNƒg‚Ì‰Šú‰»
+    public void Awake()//ï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½gï¿½Ìï¿½ï¿½ï¿½ï¿½ï¿½
     {
         instance = this;
     }
@@ -38,6 +47,8 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         playerSquat = false;
+        //moveSpeed = defaultMoveSpeed;
+        stamina = maxStamina;
         //defaultScele = defaultTransform.localScale;
         //Vector3 playerDefaultScele = defaultTransform.localScale;
         //cameraController = FindObjectOfType<CameraController>();
@@ -53,30 +64,54 @@ public class PlayerController : MonoBehaviour
 
         //Vector3 direction = horizontalRotation * input;
 
-        // ˆÚ“®ˆ—
-        float moveHorizontal = Input.GetAxis("Horizontal");
-        float moveVertical = Input.GetAxis("Vertical");
+        // ï¿½Ú“ï¿½ï¿½ï¿½ï¿½ï¿½
+        //float moveHorizontal = Input.GetAxis("Horizontal");
+        //float moveVertical = Input.GetAxis("Vertical");
 
         Vector3 cameraForward = Camera.main.transform.forward;
         Vector3 cameraRight = Camera.main.transform.right;
-        cameraForward.y = 0; // ã‰º‚ÌŒX‚«–³‹
-        cameraRight.y = 0;   // ã‰º‚ÌŒX‚«–³‹
+        cameraForward.y = 0; // ï¿½ã‰ºï¿½ÌŒXï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        cameraRight.y = 0;   // ï¿½ã‰ºï¿½ÌŒXï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-        //ƒJƒƒ‰‚ÌŒü‚¢‚Ä‚¢‚é•ûŒü‚É—Í‚ğ‰Á‚¦‚é
-        Vector3 movement = (cameraForward * moveVertical + cameraRight * moveHorizontal) * moveSpeed;
-        rb.AddForce(movement, ForceMode.Force);
+        Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0.0f, Input.GetAxis("Vertical"));
 
-        // ƒvƒŒƒCƒ„[‚ÌŒü‚«‚ğƒJƒƒ‰•ûŒü‚É‡‚í‚¹‚é
-        if (movement != Vector3.zero)
+        Quaternion horizontalRotation = Quaternion.AngleAxis(CameraTransform.eulerAngles.y, Vector3.up);
+
+        Vector3 direction = horizontalRotation * input;
+        Debug.Log(direction);
+
+        if(direction.sqrMagnitude > 0.01f )
         {
-            transform.forward = movement;
+            PlayerTransform.rotation = Quaternion.LookRotation(direction);
         }
 
-        moveSpeed = 8f;
+        if(direction.sqrMagnitude < 1.0f)
+        {
+            direction = direction.normalized;
+        }
+
+        direction *= defaultMoveSpeed;
+
+        direction.y = rb.angularVelocity.y;
+
+        rb.linearVelocity = direction;
+
+        ////ï¿½Jï¿½ï¿½ï¿½ï¿½ï¿½ÌŒï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É—Í‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        //Vector3 movement = (cameraForward * moveVertical + cameraRight * moveHorizontal) * moveSpeed;
+        ////Debug.Log(moveSpeed);
+        //rb.AddForce(movement, ForceMode.Force);
+
+        // ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ÌŒï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Jï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Éï¿½ï¿½í‚¹ï¿½ï¿½
+        //if (movement != Vector3.zero)
+        //{
+        //    transform.forward = movement;
+        //}
+
+        //moveSpeed = 8f;
 
         if (Input.GetKey(KeyCode.LeftControl))
         {
-            playerSquat = true;//‚µ‚á‚ª‚ñ‚Å‚¢‚é
+            playerSquat = true;//ï¿½ï¿½ï¿½á‚ªï¿½ï¿½Å‚ï¿½ï¿½ï¿½
             
             //playerScale=new Vector3(playerScale.x, 1.0f, playerScale.z);
             //PlayerTransform.localScale -= Vector3.Up * 0.5f;
@@ -84,17 +119,17 @@ public class PlayerController : MonoBehaviour
             if(playerSquat )
             {
                 playerScale = PlayerTransform.localScale;
-                playerScale.y = Mathf.Max(1.0f, playerScale.y - 1.0f); // y=0.1–¢–‚É‚È‚ç‚È‚¢‚æ‚¤‚É§ŒÀ
+                playerScale.y = Mathf.Max(1.0f, playerScale.y - 1.0f); // y=0.1ï¿½ï¿½ï¿½ï¿½ï¿½É‚È‚ï¿½È‚ï¿½ï¿½æ‚¤ï¿½Éï¿½ï¿½ï¿½
                 PlayerTransform.localScale = playerScale;
-                moveSpeed = 8f;
-                Debug.Log(playerScale);
+                direction *= defaultMoveSpeed;
+                //Debug.Log(playerScale);
             }
             
         }
         else
         {
             playerSquat = false;
-            Debug.Log(playerSquat);
+            //Debug.Log(playerSquat);
             if (!playerSquat)
             {
 
@@ -105,11 +140,33 @@ public class PlayerController : MonoBehaviour
                 //PlayerTransform.DOScale(new Vector3(1,))
                 //playerScale =defaultTransform.localScale;
             }
-            if (Input.GetKey(KeyCode.LeftShift))
+            if (Input.GetKey(KeyCode.LeftShift) && stamina > 0 && canDash)
             {
-                moveSpeed = 15.0f;
+                stamina = Mathf.Max(0f, stamina - Time.deltaTime);//ï¿½Xï¿½^ï¿½~ï¿½iï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½ÉŒï¿½ï¿½ï¿½
+                direction *= maxMoveSpeed;//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÌƒXï¿½sï¿½[ï¿½h
+                //canDash = true;
+                
+            }
+            else if(!Input.GetKey(KeyCode.LeftShift)||!canDash)
+            {
+                stamina = Mathf.Min(stamina + Time.deltaTime);//ï¿½Xï¿½^ï¿½~ï¿½iï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½É‘ï¿½ï¿½ï¿½ï¿½ï¿½
+                direction *= defaultMoveSpeed;//ï¿½fï¿½tï¿½Hï¿½ï¿½ï¿½gï¿½ÌƒXï¿½sï¿½[ï¿½h
+                //canDash = false;
+                if(stamina >= maxStamina)//ï¿½ï¿½ï¿½İ‚ÌƒXï¿½^ï¿½~ï¿½iï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É‘ï¿½ï¿½ï¿½ï¿½È‚ï¿½ï¿½æ‚¤ï¿½É‚ï¿½ï¿½ï¿½
+                {
+                    stamina = maxStamina;
+                }
             }
 
+            if (stamina <= 0.0f)
+            {
+                canDash = false;
+            }
+            else if(stamina > 0.0f)
+            {
+                canDash = true;
+            }
+            Debug.Log(canDash);
         }
 
         //if (cameraController != null)
