@@ -41,11 +41,7 @@ public class EnemyController : MonoBehaviour
             agent.SetDestination(player.position);
 
         }
-        else
-        {
-            // プレイヤーが敵の視界から消えた時、追いかけるのをやめる
-            isLookPlayer = false;
-        }
+
     }
 
     /// <summary>
@@ -115,11 +111,5 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    public void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            isLookPlayer = false;
-        }
-    }
+
 }
