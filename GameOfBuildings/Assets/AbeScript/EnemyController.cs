@@ -12,7 +12,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Vector3 destination;
 
     // 目的地の位置を配列で保存
-    [SerializeField] private Transform[] targets;
+    [SerializeField] public Transform[] targets;
 
     // 配列番号を指定するための変数
     [SerializeField] private int order = 0;
