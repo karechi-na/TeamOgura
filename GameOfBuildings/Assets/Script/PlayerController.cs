@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
     //[SerializeField] float speed = 10.0f;
 
     [SerializeField] UnityEngine.UI.Image staminaGauge;
+    [SerializeField] public float decreaseSpeed = 0.2f;
 
     [SerializeField] float maxStamina = 10.0f;
     [SerializeField] float stamina = 10.0f;
@@ -37,7 +38,6 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] public float defaultMoveSpeed = 10.0f;
     [SerializeField] public float maxMoveSpeed = 30.0f;
-    [SerializeField] public float speed;
     public float maxDistance = 100.0f;
     public bool playerSquat;
     //bool isSquat=false;
@@ -54,25 +54,11 @@ public class PlayerController : MonoBehaviour
         playerSquat = false;
         //moveSpeed = defaultMoveSpeed;
         stamina = maxStamina;
-        //defaultScele = defaultTransform.localScale;
-        //Vector3 playerDefaultScele = defaultTransform.localScale;
-        //cameraController = FindObjectOfType<CameraController>();
+        
     }
 
     void Update()
     {
-        //Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0.0f,
-        //    Input.GetAxis("Vertical"));
-
-        //Quaternion horizontalRotation =Quaternion.AngleAxis(CameraTran.eulerAngles. y,
-        //    Vector3.up);
-
-        //Vector3 direction = horizontalRotation * input;
-
-        // �ړ�����
-        //float moveHorizontal = Input.GetAxis("Horizontal");
-        //float moveVertical = Input.GetAxis("Vertical");
-
         Vector3 cameraForward = Camera.main.transform.forward;
         Vector3 cameraRight = Camera.main.transform.right;
         cameraForward.y = 0; // �㉺�̌X������
@@ -94,22 +80,6 @@ public class PlayerController : MonoBehaviour
         {
             direction = direction.normalized;
         }
-
-        
-    
-
-        ////�J�����̌����Ă�������ɗ͂�������
-        //Vector3 movement = (cameraForward * moveVertical + cameraRight * moveHorizontal) * moveSpeed;
-        ////Debug.Log(moveSpeed);
-        //rb.AddForce(movement, ForceMode.Force);
-
-        // �v���C���[�̌������J���������ɍ��킹��
-        //if (movement != Vector3.zero)
-        //{
-        //    transform.forward = movement;
-        //}
-
-        //moveSpeed = 8f;
 
         if (Input.GetKey(KeyCode.LeftControl))//しゃがんでいるときの処理
         {
@@ -138,11 +108,8 @@ public class PlayerController : MonoBehaviour
                 playerScale = defaultScele;
                 playerScale.y = Mathf.Max(2.0f, playerScale.y + 1.0f);
                 PlayerTransform.localScale = playerScale;
-                //PlayerTransform.DOScale(defaultScele, returnDelay);
-                //PlayerTransform.DOScale(new Vector3(1,))
-                //playerScale =defaultTransform.localScale;
             }
-            if (Input.GetKey(KeyCode.LeftShift) && stamina > 0.2f && canDash)
+            if (Input.GetKey(KeyCode.LeftShift) && stamina > 0.0f && canDash)
             {
                 stamina = Mathf.Max(0f, stamina - Time.deltaTime);//スタミナが徐々に減る
                 direction *= maxMoveSpeed;//加速する
@@ -152,7 +119,7 @@ public class PlayerController : MonoBehaviour
             }
             else if (!Input.GetKey(KeyCode.LeftShift) || !canDash)
             {
-                stamina = Mathf.Min(stamina + Time.deltaTime);//スタミナが徐々に増える
+                stamina = Mathf.Min(stamina + Time.deltaTime * 0.5f);//スタミナが徐々に増える
                 direction *= defaultMoveSpeed;//速度を戻す
                 //canDash = false;
                 if (stamina >= maxStamina)//スタミナが上限を超えないようにする
@@ -160,12 +127,9 @@ public class PlayerController : MonoBehaviour
                     stamina = maxStamina;
                 }
             }
-            //else if (Input.GetKey(KeyCode.LeftShift) && stamina <= 0.2f)
-            //{
-            //    direction *= defaultMoveSpeed;
-            //}
+            
 
-            if (stamina < 0.1f)
+            if (stamina < 0.0f)
             {
                 canDash = false;
             }
@@ -176,13 +140,19 @@ public class PlayerController : MonoBehaviour
             Debug.Log(canDash);
         }
 
+        if (staminaGauge.fillAmount > 0.0f)
+        {
+            staminaGauge.fillAmount -= decreaseSpeed * Time.deltaTime;
+        }
+
         //direction *= defaultMoveSpeed;
 
         direction.y = rb.angularVelocity.y;
 
         rb.linearVelocity = direction;//速度の計算結果を最後に代入する
 
-        staminaGauge.fillAmount = stamina / maxStamina;
+        staminaGauge.fillAmount = stamina/maxStamina ;
+        
     }
 
 

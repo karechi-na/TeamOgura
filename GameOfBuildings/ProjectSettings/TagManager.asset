@@ -7,6 +7,7 @@ TagManager:
   - Ground
   - Sheep
   - Manhole
+  - Enemy
   layers:
   - Default
   - TransparentFX
