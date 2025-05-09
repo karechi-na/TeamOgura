@@ -5,7 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Ground
-  - Enemy
+  - Sheep
+  - Manhole
   layers:
   - Default
   - TransparentFX
