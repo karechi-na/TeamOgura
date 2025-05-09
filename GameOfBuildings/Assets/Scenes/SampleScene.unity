@@ -942,7 +942,7 @@ MonoBehaviour:
   maxStamina: 3
   stamina: 0
   playerScale: {x: 0, y: 0, z: 0}
-  defaultMoveSpeed: 15
+  defaultMoveSpeed: 10
   maxMoveSpeed: 30
   speed: 0
   maxDistance: 100

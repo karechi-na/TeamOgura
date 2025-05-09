@@ -1,5 +1,6 @@
 using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem.iOS;
 using UnityEngine.UIElements;
 using DG.Tweening;
@@ -30,13 +31,13 @@ public class PlayerController : MonoBehaviour
     public static PlayerController instance;
     public Vector3 playerScale/*= defaultTransform.localScale*/;
 
-    [SerializeField]public float defaultMoveSpeed = 10.0f;
-    [SerializeField]public float maxMoveSpeed = 30.0f;
-    [SerializeField]public float speed;
+    [SerializeField] public float defaultMoveSpeed = 10.0f;
+    [SerializeField] public float maxMoveSpeed = 30.0f;
+    [SerializeField] public float speed;
     public float maxDistance = 100.0f;
     public bool playerSquat;
     //bool isSquat=false;
-    
+
     private bool isGrounded;
 
     public void Awake()//�I�u�W�F�N�g�̏�����
@@ -78,23 +79,20 @@ public class PlayerController : MonoBehaviour
         Quaternion horizontalRotation = Quaternion.AngleAxis(CameraTransform.eulerAngles.y, Vector3.up);
 
         Vector3 direction = horizontalRotation * input;
-        Debug.Log(direction);
+        //Debug.Log(direction);
 
-        if(direction.sqrMagnitude > 0.01f )
+        if (direction.sqrMagnitude > 0.01f)
         {
             PlayerTransform.rotation = Quaternion.LookRotation(direction);
         }
 
-        if(direction.sqrMagnitude < 1.0f)
+        if (direction.sqrMagnitude < 1.0f)
         {
             direction = direction.normalized;
         }
 
-        direction *= defaultMoveSpeed;
-
-        direction.y = rb.angularVelocity.y;
-
-        rb.linearVelocity = direction;
+        
+    
 
         ////�J�����̌����Ă�������ɗ͂�������
         //Vector3 movement = (cameraForward * moveVertical + cameraRight * moveHorizontal) * moveSpeed;
@@ -112,11 +110,11 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftControl))
         {
             playerSquat = true;//���Ⴊ��ł���
-            
+
             //playerScale=new Vector3(playerScale.x, 1.0f, playerScale.z);
             //PlayerTransform.localScale -= Vector3.Up * 0.5f;
             Debug.Log(playerSquat);
-            if(playerSquat )
+            if (playerSquat)
             {
                 playerScale = PlayerTransform.localScale;
                 playerScale.y = Mathf.Max(1.0f, playerScale.y - 1.0f); // y=0.1�����ɂȂ�Ȃ��悤�ɐ���
@@ -124,7 +122,7 @@ public class PlayerController : MonoBehaviour
                 direction *= defaultMoveSpeed;
                 //Debug.Log(playerScale);
             }
-            
+
         }
         else
         {
@@ -142,17 +140,18 @@ public class PlayerController : MonoBehaviour
             }
             if (Input.GetKey(KeyCode.LeftShift) && stamina > 0 && canDash)
             {
-                stamina = Mathf.Max(0f, stamina - Time.deltaTime);//�X�^�~�i�����X�Ɍ���
+                stamina = Mathf.Max(0f, stamina - Time.deltaTime);
                 direction *= maxMoveSpeed;//�������̃X�s�[�h
                 //canDash = true;
-                
+                Debug.Log("ダッシュ");
+
             }
-            else if(!Input.GetKey(KeyCode.LeftShift)||!canDash)
+            else if (!Input.GetKey(KeyCode.LeftShift) || !canDash)
             {
                 stamina = Mathf.Min(stamina + Time.deltaTime);//�X�^�~�i�����X�ɑ�����
                 direction *= defaultMoveSpeed;//�f�t�H���g�̃X�s�[�h
                 //canDash = false;
-                if(stamina >= maxStamina)//���݂̃X�^�~�i�������ɑ����Ȃ��悤�ɂ���
+                if (stamina >= maxStamina)//���݂̃X�^�~�i�������ɑ����Ȃ��悤�ɂ���
                 {
                     stamina = maxStamina;
                 }
@@ -162,12 +161,18 @@ public class PlayerController : MonoBehaviour
             {
                 canDash = false;
             }
-            else if(stamina > 0.0f)
+            else if (stamina > 0.0f)
             {
                 canDash = true;
             }
             Debug.Log(canDash);
         }
+
+        //direction *= defaultMoveSpeed;
+
+        direction.y = rb.angularVelocity.y;
+
+        rb.linearVelocity = direction;//速度の計算結果を最後に代入する
 
         //if (cameraController != null)
         //{
@@ -189,14 +194,15 @@ public class PlayerController : MonoBehaviour
         //}
     }
 
-    
-    //private void OnCollisionEnter(Collision collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Ground"))
-    //    {
-    //        isGrounded = true;
-    //    }
-    //}
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            // ゲームオーバーシーンの名前を入力したら完了
+            //SceneManager.LoadScene("");
+        }
+    }
 
     //private void OnCollisionExit(Collision collision)
     //{
