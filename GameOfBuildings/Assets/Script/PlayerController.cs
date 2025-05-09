@@ -1,8 +1,9 @@
 using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.InputSystem.iOS;
+//using UnityEngine.InputSystem.iOS;
 using UnityEngine.UIElements;
+using UnityEngine.UI;
 using DG.Tweening;
 //���Ⴊ�ޏ����v���C���[�Ɉڂ�
 //�킩��Ȃ������烁���o�[�ɕ���
@@ -20,10 +21,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask layerMask;
 
     //[SerializeField] float speed = 10.0f;
+
+    [SerializeField] UnityEngine.UI.Image staminaGauge;
+
     [SerializeField] float maxStamina = 10.0f;
     [SerializeField] float stamina = 10.0f;
     //private float stamina;
-    //private float currentSpeed;
+    private float currentSpeed;
     private bool canDash = false;
 
 
@@ -107,9 +111,9 @@ public class PlayerController : MonoBehaviour
 
         //moveSpeed = 8f;
 
-        if (Input.GetKey(KeyCode.LeftControl))
+        if (Input.GetKey(KeyCode.LeftControl))//しゃがんでいるときの処理
         {
-            playerSquat = true;//���Ⴊ��ł���
+            playerSquat = true;//しゃがんでいる
 
             //playerScale=new Vector3(playerScale.x, 1.0f, playerScale.z);
             //PlayerTransform.localScale -= Vector3.Up * 0.5f;
@@ -117,9 +121,9 @@ public class PlayerController : MonoBehaviour
             if (playerSquat)
             {
                 playerScale = PlayerTransform.localScale;
-                playerScale.y = Mathf.Max(1.0f, playerScale.y - 1.0f); // y=0.1�����ɂȂ�Ȃ��悤�ɐ���
+                playerScale.y = Mathf.Max(1.0f, playerScale.y - 1.0f); //しゃがむ（Y座標を下げる）
                 PlayerTransform.localScale = playerScale;
-                direction *= defaultMoveSpeed;
+                direction *= defaultMoveSpeed;//しゃがんでいる時はダッシュできない
                 //Debug.Log(playerScale);
             }
 
@@ -138,30 +142,34 @@ public class PlayerController : MonoBehaviour
                 //PlayerTransform.DOScale(new Vector3(1,))
                 //playerScale =defaultTransform.localScale;
             }
-            if (Input.GetKey(KeyCode.LeftShift) && stamina > 0 && canDash)
+            if (Input.GetKey(KeyCode.LeftShift) && stamina > 0.2f && canDash)
             {
-                stamina = Mathf.Max(0f, stamina - Time.deltaTime);
-                direction *= maxMoveSpeed;//�������̃X�s�[�h
+                stamina = Mathf.Max(0f, stamina - Time.deltaTime);//スタミナが徐々に減る
+                direction *= maxMoveSpeed;//加速する
                 //canDash = true;
                 Debug.Log("ダッシュ");
 
             }
             else if (!Input.GetKey(KeyCode.LeftShift) || !canDash)
             {
-                stamina = Mathf.Min(stamina + Time.deltaTime);//�X�^�~�i�����X�ɑ�����
-                direction *= defaultMoveSpeed;//�f�t�H���g�̃X�s�[�h
+                stamina = Mathf.Min(stamina + Time.deltaTime);//スタミナが徐々に増える
+                direction *= defaultMoveSpeed;//速度を戻す
                 //canDash = false;
-                if (stamina >= maxStamina)//���݂̃X�^�~�i�������ɑ����Ȃ��悤�ɂ���
+                if (stamina >= maxStamina)//スタミナが上限を超えないようにする
                 {
                     stamina = maxStamina;
                 }
             }
+            //else if (Input.GetKey(KeyCode.LeftShift) && stamina <= 0.2f)
+            //{
+            //    direction *= defaultMoveSpeed;
+            //}
 
-            if (stamina <= 0.0f)
+            if (stamina < 0.1f)
             {
                 canDash = false;
             }
-            else if (stamina > 0.0f)
+            else /*if (stamina > 0.2f)*/
             {
                 canDash = true;
             }
@@ -174,24 +182,7 @@ public class PlayerController : MonoBehaviour
 
         rb.linearVelocity = direction;//速度の計算結果を最後に代入する
 
-        //if (cameraController != null)
-        //{
-        //    if (cameraController.isSquat)
-        //    {
-        //        playerSquat = true;
-        //        moveSpeed = 8f;
-        //        Debug.Log(moveSpeed);
-        //    }
-
-
-        //}
-        //else if (cameraController != null)
-        //{
-        //    if(!playerSquat)
-        //    {
-        //        
-        //    }
-        //}
+        staminaGauge.fillAmount = stamina / maxStamina;
     }
 
 
@@ -204,11 +195,4 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    //private void OnCollisionExit(Collision collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Ground"))
-    //    {
-    //        isGrounded = false;
-    //    }
-    //}
 }
