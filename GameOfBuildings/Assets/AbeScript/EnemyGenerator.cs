@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EnemyGenerator : MonoBehaviour
@@ -5,18 +6,61 @@ public class EnemyGenerator : MonoBehaviour
     // 25ïbåoÇ¬Ç∆ìGÇÕè¡ñ≈
     // 10ïbåoÇ¬Ç∆çƒìxèoåª
 
-    [SerializeField] private EnemyController enemyController;
-    [SerializeField] private Rigidbody prefab;
+    [SerializeField] private EnemyController enemyController = null;
+    [SerializeField] private Rigidbody prefab = null;
+    [SerializeField] private GameObject player = null;
+    [SerializeField] private GameObject[] targets = null;
+    [SerializeField] private Transform[] spawnPoint = null;
+    [SerializeField] private int targetsNumber = 0;
+    [SerializeField] private int targetsSpawnPoint = 0;
+    [SerializeField] private bool isSpawnEnemy = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+
 
     }
 
     // Update is called once per frame
     void Update()
     {
+
+    }
+
+    private IEnumerator EnemySpawnAndDestroy()
+    {
+        if (targetsNumber < targets.Length - 1)
+        {
+            targetsNumber++;
+        }
+        else
+        {
+            targetsNumber = 0;
+        }
+
+        Vector3 targetsPosition = targets[targetsNumber].transform.position;
+
+        Vector3 playerPosition = player.transform.position;
+
+        float distance = Vector3.Distance(targetsPosition, playerPosition);
+
+        // DistanceÇ™ç≈è¨ÇÃèäà»äOÇ…ê∂ê¨Ç∑ÇÈèàóùÇèëÇ≠
+
+        if (distance <= 100.0f)
+        {
+
+            targets = new GameObject[targetsNumber];
+            
+            
+
+
+            // ê∂ê¨ÇÃèàóù
+
+
+        }
+
 
     }
 }
