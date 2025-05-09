@@ -82,7 +82,6 @@ public class CharacterFeed: MonoBehaviour
                     //ˆê•¶š•\¦
                     talk.text += stringConversion[count];
 
-                    //Debug.Log(stringConversion[count]);
                     //Ÿ‚Ì•¶š‚Éi‚Ş
                     count++;
 
