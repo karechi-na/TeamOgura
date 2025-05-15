@@ -38,6 +38,7 @@ public class CameraController : MonoBehaviour
         isSquat = false;
 
         MyCamera.position = target.position;
+        //Debug.Log(target.position);
 
         yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
 
