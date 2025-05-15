@@ -114,7 +114,7 @@ public class PlayerController : MonoBehaviour
                 stamina = Mathf.Max(0f, stamina - Time.deltaTime);//スタミナが徐々に減る
                 direction *= maxMoveSpeed;//加速する
                 //canDash = true;
-                Debug.Log("ダッシュ");
+                //Debug.Log("ダッシュ");
 
             }
             else if (!Input.GetKey(KeyCode.LeftShift) || !canDash)
@@ -137,7 +137,7 @@ public class PlayerController : MonoBehaviour
             {
                 canDash = true;
             }
-            Debug.Log(canDash);
+            //Debug.Log(canDash);
         }
 
         if (staminaGauge.fillAmount > 0.0f)
