@@ -7,7 +7,7 @@ public class EnemyController : MonoBehaviour
 {
     [SerializeField] private NavMeshAgent agent;
 
-    [SerializeField] private EnemyGenerator enemyGenerator = null;
+    private EnemyGenerator enemyGenerator = null;
 
     // プレイヤーの位置
     [SerializeField] private Transform player;
