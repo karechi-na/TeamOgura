@@ -1,12 +1,18 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UIElements;
 
 public class EnemyController : MonoBehaviour
 {
     [SerializeField] private NavMeshAgent agent;
 
+    [SerializeField] private EnemyGenerator enemyGenerator = null;
+
     // プレイヤーの位置
     [SerializeField] private Transform player;
+
+    [SerializeField] private Transform enemyTransform = null;
 
     // 目的地
     [SerializeField] private Vector3 destination;
@@ -25,6 +31,8 @@ public class EnemyController : MonoBehaviour
     // プレイヤーを発見したかしてないかの判定
     [SerializeField] private bool isLookPlayer = false;
 
+    private List<Transform> point = new List<Transform>();
+
 
     void Start()
     {
@@ -40,6 +48,11 @@ public class EnemyController : MonoBehaviour
             // プレイヤーを見つけた時、プレイヤーを追いかける
             agent.SetDestination(player.position);
 
+        }
+
+        if (enemyGenerator.isDestroyEnemy)
+        {
+            Destroy(gameObject);
         }
 
     }
