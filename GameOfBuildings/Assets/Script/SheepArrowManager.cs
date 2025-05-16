@@ -12,6 +12,7 @@ public class SheepArrowManager : MonoBehaviour
     [Header("プレイヤーから話したい距離")]
     [SerializeField] private float distanceFromPlayer = 0.0f;
 
+    
     //羊が泣いたらtrue
     private bool isSheepCry = false;
 
@@ -28,7 +29,7 @@ public class SheepArrowManager : MonoBehaviour
         //羊が鳴いたら実行
         if (isSheepCry)
         {
-            //羊タグをオブジェクトを探す
+            //マンホールタグをオブジェクトを探す
             GameObject manhole = GameObject.FindGameObjectWithTag("Manhole");
 
             // 1. プレイヤーからターゲットへの方向ベクトル
