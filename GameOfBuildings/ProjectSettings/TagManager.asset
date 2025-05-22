@@ -8,6 +8,7 @@ TagManager:
   - Sheep
   - Manhole
   - Enemy
+  - EnemySpawnPoint
   layers:
   - Default
   - TransparentFX

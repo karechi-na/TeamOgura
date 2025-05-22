@@ -7,7 +7,7 @@ public class EnemyController : MonoBehaviour
 {
     [SerializeField] private NavMeshAgent agent;
 
-    private EnemyGenerator enemyGenerator = null;
+    [SerializeField] private EnemyGenerator enemyGenerator = null;
 
     // プレイヤーの位置
     [SerializeField] private Transform player;
@@ -31,17 +31,27 @@ public class EnemyController : MonoBehaviour
     // プレイヤーを発見したかしてないかの判定
     [SerializeField] private bool isLookPlayer = false;
 
-    private List<Transform> point = new List<Transform>();
+    [SerializeField] private float deathTime = 0.0f;
+
+
 
 
     void Start()
     {
+        Debug.Log("5");
         SetDestination(transform.position);
     }
 
     // Update is called once per frame
     void Update()
     {
+        deathTime -= Time.deltaTime;
+
+        if (deathTime <= 0)
+        {
+            Destroy(gameObject);
+        }
+
 
         if (isLookPlayer)
         {
@@ -49,12 +59,6 @@ public class EnemyController : MonoBehaviour
             agent.SetDestination(player.position);
 
         }
-
-        if (enemyGenerator.isDestroyEnemy)
-        {
-            Destroy(gameObject);
-        }
-
     }
 
     /// <summary>
@@ -69,6 +73,8 @@ public class EnemyController : MonoBehaviour
         }
         else if (route == Route.random)
         {
+
+            Debug.Log("1");
             // ランダム
             CreateRandomDestination();
         }
@@ -101,9 +107,12 @@ public class EnemyController : MonoBehaviour
     /// </summary>
     private void CreateRandomDestination()
     {
+        Debug.Log("2");
+
         // ランダムの処理
         int num = Random.Range(0, targets.Length);
         SetDestination(new Vector3(targets[num].transform.position.x, 0, targets[num].transform.position.z));
+        Debug.Log(num);
     }
 
     public Vector3 GetDestination()

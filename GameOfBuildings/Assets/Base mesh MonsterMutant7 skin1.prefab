@@ -1892,7 +1892,7 @@ Transform:
   m_GameObject: {fileID: 2965542928103948003}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 168.72, y: -0.56, z: -54.68}
+  m_LocalPosition: {x: 65.76, y: -0.58999634, z: 5.45}
   m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1959,7 +1959,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   agent: {fileID: 1553270285746879726}
-  enemyGenerator: {fileID: 0}
+  enemyGenerator: {fileID: 1780440984277064054, guid: 8bc4e42c116e9584a8522e22fad18908, type: 3}
   player: {fileID: 4094239102791601462, guid: 42610b6fee03ae548b842901a8ec1aed, type: 3}
   enemyTransform: {fileID: 7100097918677505099}
   destination: {x: 0, y: 0, z: 0}
@@ -2013,9 +2013,10 @@ MonoBehaviour:
   - {fileID: 1202924502405540769, guid: 51050ad0f91a20145a06f2cc43eb6d33, type: 3}
   - {fileID: 4422236265140125552, guid: 4c275bfd6b7676f46b477edeced5a084, type: 3}
   - {fileID: 7413774197775230404, guid: 61e57d5fa249d4542ad349409141d1e9, type: 3}
-  order: 1
+  order: 0
   route: 1
   isLookPlayer: 0
+  deathTime: 25
 --- !u!114 &8353993191855710676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2030,6 +2031,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyController: {fileID: 9108257670898311059}
   enemyTransform: {fileID: 7100097918677505099}
+  enemyGenerator: {fileID: 1780440984277064054, guid: 8bc4e42c116e9584a8522e22fad18908, type: 3}
 --- !u!54 &3960511347899671324
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4924,7 +4926,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
