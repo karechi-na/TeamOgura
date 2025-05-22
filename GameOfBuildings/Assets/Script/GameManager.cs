@@ -88,8 +88,8 @@ public class GameManager : MonoBehaviour
             }
         }
         direction = (manhole.position - player.position).magnitude;
-        Debug.Log(direction);
-        if ((direction = (manhole.position - player.position).sqrMagnitude) == 2.0f)
+        
+        if ((direction = (manhole.position - player.position).sqrMagnitude) <= 3.0f)
         {
             Debug.Log("‚Â‚¢‚½‚æ");
             //SceneManager.LoadScene("");

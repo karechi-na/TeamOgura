@@ -9,7 +9,7 @@ public class SheepArrowManager : MonoBehaviour
     [Header("プレイヤーの座標")]
     [SerializeField] private Transform playerVector = null;
 
-    [Header("プレイヤーから話したい距離")]
+    [Header("プレイヤーから離したい距離")]
     [SerializeField] private float distanceFromPlayer = 0.0f;
 
     

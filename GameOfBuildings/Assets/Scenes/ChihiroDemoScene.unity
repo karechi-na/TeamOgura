@@ -771,6 +771,9 @@ MonoBehaviour:
   characterFeed: {fileID: 36238908}
   conversations: {fileID: 1634156547}
   manHoleArrow: {fileID: 207621957}
+  player: {fileID: 62811614}
+  manhole: {fileID: 9018852}
+  sheepArrowManager: {fileID: 207621962}
   talkSetActive: 0
   isTalkProgress: 0
   isPlayerMove: 0
