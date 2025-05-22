@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5538646649835231292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4230830838155249845}
+  - component: {fileID: 1780440984277064054}
+  m_Layer: 0
+  m_Name: EnemyGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4230830838155249845
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5538646649835231292}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 69.117935, y: 2.0750113, z: -0.6554643}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1780440984277064054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5538646649835231292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf1a11fbe091a648a2750262ead6ca2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyController: {fileID: 9108257670898311059, guid: 44e02b00cecc61f46a831f820fedd1f4, type: 3}
+  sheepController: {fileID: 3318246422997710424, guid: 7dec52334cf7217489dcc7327ab6efc0, type: 3}
+  prefab: {fileID: 2965542928103948003, guid: 44e02b00cecc61f46a831f820fedd1f4, type: 3}
+  player: {fileID: 4094239102791601462, guid: 42610b6fee03ae548b842901a8ec1aed, type: 3}
+  enemy: {fileID: 2965542928103948003, guid: 44e02b00cecc61f46a831f820fedd1f4, type: 3}
+  targets:
+  - {fileID: 7398401997351679583, guid: 84f20803962879640b1f0cb7fb6bcd75, type: 3}
+  - {fileID: 8297543785366877259, guid: adecbc5f860ba7747b635e32420ce078, type: 3}
+  - {fileID: 6250272034123236580, guid: edef3c0892842d5449cef59c8c4901f3, type: 3}
+  - {fileID: 6402080097784532840, guid: 3b6327276713a9543b16060e9161f9f2, type: 3}
+  - {fileID: 3203833949430935453, guid: 46c20736be68c1d4f9fab07b06a29992, type: 3}
+  - {fileID: 5681855109930063633, guid: 02e8f55c599543a43a68a0106831dcda, type: 3}
+  - {fileID: 1822774199038351763, guid: 9c4b011d4df7e3146ad7a0af3e3e23ab, type: 3}
+  - {fileID: 1785561052938710205, guid: 583485c3be62f4f4296ed76d90a94469, type: 3}
+  - {fileID: 5449360357988664522, guid: 10a5edb18b8b70848914e1c18ec1d264, type: 3}
+  - {fileID: 5632433964973079406, guid: 01fad66aba152454fa19c84ce0de4465, type: 3}
+  - {fileID: 2221005546391046802, guid: a6143fd4bbe984e42a83491acf6f569b, type: 3}
+  - {fileID: 2682351428350955888, guid: 4a19a30985bf1ce4784d325962f21742, type: 3}
+  - {fileID: 8682939189268339656, guid: 8d989f7a3db34ff438710a99381bc7e0, type: 3}
+  - {fileID: 7400216917727927351, guid: d3473034f7950294c83b4efea182b23d, type: 3}
+  - {fileID: 4819601391774299319, guid: 9954c5f6a72e73147a545065d63f79cf, type: 3}
+  - {fileID: 349890768241276901, guid: 856d1b8401c4da54ea207ae21a19d821, type: 3}
+  - {fileID: 3053858189458291314, guid: e6c148bf9770c654dbb2c69067e2e869, type: 3}
+  - {fileID: 4882020334136624193, guid: 7a9aa96a2ecdab34880d66b3eecb6664, type: 3}
+  - {fileID: 4736134870085953072, guid: f24d514b60a422544a95c6af89c39331, type: 3}
+  - {fileID: 2795729826358997770, guid: 1f749036ecbe32a42a4b8ad6de9493b8, type: 3}
+  - {fileID: 411453723499009894, guid: 68c8b37127a60b546b2105bc04152016, type: 3}
+  - {fileID: 4023136951113471115, guid: f6ee6fac2bc07514fa02ebd4968d2bf6, type: 3}
+  - {fileID: 1362399409349256870, guid: 6d63b44dd64dc1840a6b02f1c51437ba, type: 3}
+  - {fileID: 6158253828602736512, guid: 8bd469d764370c245b1f97e745bdea8a, type: 3}
+  - {fileID: 8520367096882132862, guid: 9ab4f00dbc2c98a48b86da7827952b2f, type: 3}
+  - {fileID: 4541051846521053484, guid: 2240c20cc72b513408a17325f9d4801c, type: 3}
+  - {fileID: 7139430427237352955, guid: 5bbef0a1886ef7549b839f48262b669d, type: 3}
+  - {fileID: 7343899543064148545, guid: 4a0b31650192b0645a5b08f6ae19d154, type: 3}
+  - {fileID: 2923249208867340040, guid: 39a5bae81eabfd24aacaac2ef5f81951, type: 3}
+  - {fileID: 3391217541447810895, guid: 3ef3153ee0225254bb54f278bab5222f, type: 3}
+  - {fileID: 897221253374360813, guid: b556e45dfbb122642911de6e3c3080de, type: 3}
+  - {fileID: 1329223539522471397, guid: 4d27fc0113b0d0f40bdcda195e9dbe5c, type: 3}
+  - {fileID: 238125534747761964, guid: 8ee4e9c6bed09f44f8f83a05a8a46983, type: 3}
+  - {fileID: 1338004760239742280, guid: f3ef7fa7f88879b46abf439e45fe1f98, type: 3}
+  - {fileID: 3815495394109666992, guid: f61b4820c4881574f93ea5da2e16ee72, type: 3}
+  - {fileID: 3265113552395494566, guid: 28e846e261dc8c247b3e28849f57cc30, type: 3}
+  - {fileID: 7625829710550185701, guid: ac5e957961a84fd4cb15d734a218c2ed, type: 3}
+  - {fileID: 5889061964632089307, guid: a40fe38421fdbde439be5272eacbbd87, type: 3}
+  - {fileID: 8939036912422727614, guid: ff38286d2c39bfe4287b7338a79580de, type: 3}
+  - {fileID: 8567687760499039865, guid: 4416965a5ecfb4942a42bd8837c29d80, type: 3}
+  - {fileID: 2293846433205681744, guid: 479b614131146194eaa3f9aab8160c28, type: 3}
+  - {fileID: 1252290989267710216, guid: a271d69767690a14dbd2faa8edeabf5b, type: 3}
+  - {fileID: 3027468880791395459, guid: 5241168e1bc01b6409bc4cdf986f30b5, type: 3}
+  - {fileID: 7212942148829159218, guid: c50bbf59fd3fe0a438f1fb50a8c10228, type: 3}
+  - {fileID: 6171973280685718430, guid: 467e5c4aa4262cf4d9ef5829702d7369, type: 3}
+  - {fileID: 5896788432185110543, guid: cb77fb891e1aaa540bd382a878a1b16c, type: 3}
+  - {fileID: 955129146996403381, guid: 51050ad0f91a20145a06f2cc43eb6d33, type: 3}
+  - {fileID: 5977835691155676768, guid: 4c275bfd6b7676f46b477edeced5a084, type: 3}
+  - {fileID: 8829024408358496646, guid: 61e57d5fa249d4542ad349409141d1e9, type: 3}
+  spawnPoint:
+  - {fileID: 3794751550030586770, guid: 84f20803962879640b1f0cb7fb6bcd75, type: 3}
+  - {fileID: 7254548942270752129, guid: adecbc5f860ba7747b635e32420ce078, type: 3}
+  - {fileID: 8342756138285024727, guid: edef3c0892842d5449cef59c8c4901f3, type: 3}
+  - {fileID: 7412226344561247574, guid: 3b6327276713a9543b16060e9161f9f2, type: 3}
+  - {fileID: 476917760964552362, guid: 46c20736be68c1d4f9fab07b06a29992, type: 3}
+  - {fileID: 7381311380364993492, guid: 02e8f55c599543a43a68a0106831dcda, type: 3}
+  - {fileID: 535343443843579022, guid: 9c4b011d4df7e3146ad7a0af3e3e23ab, type: 3}
+  - {fileID: 3343345116241383756, guid: 583485c3be62f4f4296ed76d90a94469, type: 3}
+  - {fileID: 190436042481430059, guid: 10a5edb18b8b70848914e1c18ec1d264, type: 3}
+  - {fileID: 855313990112180597, guid: 01fad66aba152454fa19c84ce0de4465, type: 3}
+  - {fileID: 2935497319680451152, guid: a6143fd4bbe984e42a83491acf6f569b, type: 3}
+  - {fileID: 4558569064385879976, guid: 4a19a30985bf1ce4784d325962f21742, type: 3}
+  - {fileID: 2148869186942434267, guid: 8d989f7a3db34ff438710a99381bc7e0, type: 3}
+  - {fileID: 8181676589462511202, guid: d3473034f7950294c83b4efea182b23d, type: 3}
+  - {fileID: 8770445944430462156, guid: 9954c5f6a72e73147a545065d63f79cf, type: 3}
+  - {fileID: 9115844553182428213, guid: 856d1b8401c4da54ea207ae21a19d821, type: 3}
+  - {fileID: 4937312202964262194, guid: e6c148bf9770c654dbb2c69067e2e869, type: 3}
+  - {fileID: 5384794183959270436, guid: 7a9aa96a2ecdab34880d66b3eecb6664, type: 3}
+  - {fileID: 4290736036331560106, guid: f24d514b60a422544a95c6af89c39331, type: 3}
+  - {fileID: 8627046049775517269, guid: 1f749036ecbe32a42a4b8ad6de9493b8, type: 3}
+  - {fileID: 1486954029031837085, guid: 68c8b37127a60b546b2105bc04152016, type: 3}
+  - {fileID: 2666389090158841511, guid: f6ee6fac2bc07514fa02ebd4968d2bf6, type: 3}
+  - {fileID: 8669752980488082337, guid: 6d63b44dd64dc1840a6b02f1c51437ba, type: 3}
+  - {fileID: 8405099549415154547, guid: 8bd469d764370c245b1f97e745bdea8a, type: 3}
+  - {fileID: 374394415139976908, guid: 9ab4f00dbc2c98a48b86da7827952b2f, type: 3}
+  - {fileID: 9010181662321539210, guid: 2240c20cc72b513408a17325f9d4801c, type: 3}
+  - {fileID: 3275304106502968175, guid: 5bbef0a1886ef7549b839f48262b669d, type: 3}
+  - {fileID: 6969628757677413077, guid: 4a0b31650192b0645a5b08f6ae19d154, type: 3}
+  - {fileID: 3438602804382858984, guid: 39a5bae81eabfd24aacaac2ef5f81951, type: 3}
+  - {fileID: 4434242008190091826, guid: 3ef3153ee0225254bb54f278bab5222f, type: 3}
+  - {fileID: 7503217516699681423, guid: b556e45dfbb122642911de6e3c3080de, type: 3}
+  - {fileID: 8568915883235682044, guid: 4d27fc0113b0d0f40bdcda195e9dbe5c, type: 3}
+  - {fileID: 8442862013052394519, guid: 8ee4e9c6bed09f44f8f83a05a8a46983, type: 3}
+  - {fileID: 33870979693414607, guid: f3ef7fa7f88879b46abf439e45fe1f98, type: 3}
+  - {fileID: 581016691104599521, guid: f61b4820c4881574f93ea5da2e16ee72, type: 3}
+  - {fileID: 7290862951561956686, guid: 28e846e261dc8c247b3e28849f57cc30, type: 3}
+  - {fileID: 8145512643334919217, guid: ac5e957961a84fd4cb15d734a218c2ed, type: 3}
+  - {fileID: 8309464098237644943, guid: a40fe38421fdbde439be5272eacbbd87, type: 3}
+  - {fileID: 7404036591142687034, guid: ff38286d2c39bfe4287b7338a79580de, type: 3}
+  - {fileID: 6529869231512945253, guid: 4416965a5ecfb4942a42bd8837c29d80, type: 3}
+  - {fileID: 1632565909577696795, guid: 479b614131146194eaa3f9aab8160c28, type: 3}
+  - {fileID: 3490572519539883076, guid: a271d69767690a14dbd2faa8edeabf5b, type: 3}
+  - {fileID: 959888387188887140, guid: 5241168e1bc01b6409bc4cdf986f30b5, type: 3}
+  - {fileID: 6530183145474089822, guid: c50bbf59fd3fe0a438f1fb50a8c10228, type: 3}
+  - {fileID: 301796470896691656, guid: 467e5c4aa4262cf4d9ef5829702d7369, type: 3}
+  - {fileID: 783068131481909963, guid: cb77fb891e1aaa540bd382a878a1b16c, type: 3}
+  - {fileID: 1202924502405540769, guid: 51050ad0f91a20145a06f2cc43eb6d33, type: 3}
+  - {fileID: 4422236265140125552, guid: 4c275bfd6b7676f46b477edeced5a084, type: 3}
+  - {fileID: 7413774197775230404, guid: 61e57d5fa249d4542ad349409141d1e9, type: 3}
+  targetsNumber: 0
+  targetsSpawnPoint: 0
+  isSpawnEnemy: 0
+  isEnemyEnemy: 0
+  destroyTime: 25
+  isWait1: 0
+  isWait2: 0
