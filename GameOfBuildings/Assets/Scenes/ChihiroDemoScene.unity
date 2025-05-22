@@ -245,7 +245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &36238909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,6 +260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   talkScriptableObject: {fileID: 11400000, guid: 6b22226afa353ee489a83f49ac2c1f40, type: 2}
   talk: {fileID: 1634156547}
+  gameManager: {fileID: 908101464}
   stringConversion: 
 --- !u!4 &36238910
 Transform:
@@ -425,6 +426,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6157afa6096e3684f98e6db3c64e599a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameManager: {fileID: 908101464}
 --- !u!1 &207621957
 GameObject:
   m_ObjectHideFlags: 0
@@ -506,7 +508,7 @@ Transform:
   m_GameObject: {fileID: 207621957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.09, y: 1.11, z: 11.37}
+  m_LocalPosition: {x: -0.09, y: 23.22, z: 11.37}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -737,6 +739,59 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &908101463
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 908101465}
+  - component: {fileID: 908101464}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &908101464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908101463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ead0007967875b48bc922c297e52c81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterFeed: {fileID: 36238908}
+  conversations: {fileID: 1634156547}
+  manHoleArrow: {fileID: 207621957}
+  player: {fileID: 62811614}
+  manhole: {fileID: 9018852}
+  sheepArrowManager: {fileID: 207621962}
+  talkSetActive: 0
+  isTalkProgress: 0
+  isPlayerMove: 0
+--- !u!4 &908101465
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908101463}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &994154937
 GameObject:
   m_ObjectHideFlags: 0
@@ -875,7 +930,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4663824c0345a10429eb25f399022924, type: 2}
-  m_sharedMaterial: {fileID: -194539626166548823, guid: 4663824c0345a10429eb25f399022924, type: 2}
+  m_sharedMaterial: {fileID: 7293562535564441284, guid: 4663824c0345a10429eb25f399022924, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -981,6 +1036,7 @@ GameObject:
   - component: {fileID: 1810809554}
   - component: {fileID: 1810809553}
   - component: {fileID: 1810809552}
+  - component: {fileID: 1810809555}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1062,6 +1118,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1810809555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810809551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b97670d6fdf25fa4d8a50d33977d6766, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 62811609}
+  playerPosition: {fileID: 62811614}
 --- !u!1 &1969639537
 GameObject:
   m_ObjectHideFlags: 0
@@ -1154,3 +1224,4 @@ SceneRoots:
   - {fileID: 62811614}
   - {fileID: 9018852}
   - {fileID: 207621961}
+  - {fileID: 908101465}

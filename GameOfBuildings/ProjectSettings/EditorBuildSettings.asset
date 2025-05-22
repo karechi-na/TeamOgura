@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/TitleScene.unity
+    guid: bbbc8f81bb8179e4d8fbf4f4691f1ce3
+  - enabled: 1
+    path: Assets/Scenes/ChihiroDemoScene.unity
+    guid: 04dc77218aa7ef644a04548dbffcd998
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1

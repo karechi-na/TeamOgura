@@ -10,6 +10,9 @@ public class CharacterFeed: MonoBehaviour
     [Header("会話のUI")]
     [SerializeField] private TextMeshProUGUI talk = null;
 
+    [Header("ゲームマネージャー")]
+    [SerializeField] private GameManager gameManager = null;
+
     [Header("文字配列に変換した文字列を入力")]
     public char[] stringConversion = null;
 
@@ -31,6 +34,9 @@ public class CharacterFeed: MonoBehaviour
     //全表示出力
     private bool isSkipping = false;
 
+    //改行させる回数
+    private int isLooping = 0;
+
     void Start()
     {
         //文字列を文字配列に変換
@@ -44,6 +50,8 @@ public class CharacterFeed: MonoBehaviour
 
         //コルーチン
         waitCor = StartCoroutine(ShowConversation());
+
+
     }
 
     private void Update()
@@ -110,8 +118,9 @@ public class CharacterFeed: MonoBehaviour
                         talkCount++;
 
                         //スクリプタブルオブジェクト内の配列の要素数分回したら終了
-                        if (talkCount >= talkScriptableObject.conversationGroup.Length)
+                        if (talkCount >= gameManager.talkSetActive)
                         {
+                            gameManager.isTalkProgress = true;
                             yield break; // 終了
                         }
 
