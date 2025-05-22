@@ -1,26 +1,56 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class SheepController : MonoBehaviour
 {
+    [SerializeField] private Transform player = null;
+    [SerializeField] private bool isChase = false;
     [SerializeField] public bool isFirstBattle = false;
+    [SerializeField] public int firstBattleCount = 0;
+    private NavMeshAgent navAgent = null;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (isChase)
+        {
+            // ÉvÉåÉCÉÑÅ[Çí«Ç¢Ç©ÇØÇÈ
+            navAgent = GetComponent<NavMeshAgent>();
+            navAgent.SetDestination(player.position);
+        }
     }
 
     public void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            isFirstBattle = true;
+            Debug.Log("Player Entered Sheep Trigger");
+            isChase = true;
+
+            firstBattleCount++;
+
+            if (firstBattleCount == 1)
+            {
+
+                Debug.Log("First Battle Start!");
+                isFirstBattle = true;
+                Debug.Log(isFirstBattle);
+            }
+            
+        }
+    }
+
+    public void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            isChase = false;
         }
     }
 }

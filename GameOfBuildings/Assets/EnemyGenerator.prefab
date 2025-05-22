@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyController: {fileID: 9108257670898311059, guid: 44e02b00cecc61f46a831f820fedd1f4, type: 3}
-  sheepController: {fileID: 476574771198827064, guid: 7dec52334cf7217489dcc7327ab6efc0, type: 3}
+  sheepController: {fileID: 3318246422997710424, guid: 7dec52334cf7217489dcc7327ab6efc0, type: 3}
   prefab: {fileID: 2965542928103948003, guid: 44e02b00cecc61f46a831f820fedd1f4, type: 3}
   player: {fileID: 4094239102791601462, guid: 42610b6fee03ae548b842901a8ec1aed, type: 3}
   enemy: {fileID: 2965542928103948003, guid: 44e02b00cecc61f46a831f820fedd1f4, type: 3}
@@ -152,8 +152,7 @@ MonoBehaviour:
   targetsNumber: 0
   targetsSpawnPoint: 0
   isSpawnEnemy: 0
-  isOneTime: 0
-  isDestroyEnemy: 0
+  isEnemyEnemy: 0
   destroyTime: 25
   isWait1: 0
   isWait2: 0

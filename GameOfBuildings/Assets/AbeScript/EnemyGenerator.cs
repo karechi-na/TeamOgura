@@ -18,8 +18,8 @@ public class EnemyGenerator : MonoBehaviour
     [SerializeField] private int targetsNumber = 0;
     [SerializeField] private int targetsSpawnPoint = 0;
     [SerializeField] private bool isSpawnEnemy = false;
-    [SerializeField] private bool isOneTime = false;
-    [SerializeField] public bool isDestroyEnemy = false;
+
+    [SerializeField] public bool isEnemyEnemy = false;
     [SerializeField] private int destroyTime = 25;
     [SerializeField] private bool isWait1 = false;
     [SerializeField] private bool isWait2 = false;
@@ -28,6 +28,7 @@ public class EnemyGenerator : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Debug.Log("敵生成開始");
         StartCoroutine(EnemySpawnAndDestroy());
     }
 
@@ -35,25 +36,11 @@ public class EnemyGenerator : MonoBehaviour
     void Update()
     {
 
-
     }
 
     private IEnumerator EnemySpawnAndDestroy()
     {
-        //isDestroyEnemy = false;
 
-        //// 生成する
-        //Instantiate(prefab, spawnPoint[Random.Range(0, spawnPoint.Length)].localPosition, Quaternion.identity);
-
-        //yield return new WaitForSeconds(destroyTime);
-
-        //isDestroyEnemy = true;
-
-        //StartCoroutine(EnemySpawnAndDestroy());
-
-        //yield break;
-
-        //if (sheepController.isFirstBattle)
         if (targetsNumber < targets.Length - 1)
         {
             targetsNumber++;
@@ -63,12 +50,23 @@ public class EnemyGenerator : MonoBehaviour
             targetsNumber = 0;
         }
 
-        //{
-        if (!isDestroyEnemy)
+
+        yield return new WaitForSeconds(10.0f);
+
+        if (sheepController.isFirstBattle)
         {
+            // 羊とプレイヤーが接触したときに敵が発生する
+            // 最初だけ湧く位置固定。配列番号を指定してのinstansiateをする。
+            Instantiate(prefab, spawnPoint[5].localPosition, Quaternion.identity);
 
+            isEnemyEnemy = true;
+            yield return new WaitForSeconds(25.0f);
+            sheepController.isFirstBattle = false;
+        }
 
-            if (isOneTime)
+        if (isEnemyEnemy)
+        {
+            if (!sheepController.isFirstBattle)
             {
                 Vector3 targetsPosition = targets[targetsNumber].transform.position;
 
@@ -79,14 +77,11 @@ public class EnemyGenerator : MonoBehaviour
                 // Distanceが最小の所以外に生成する処理を書く
                 Debug.Log(distance);
 
-                if (distance >= 100.0f)
+                if (distance >= 10.0f)
                 {
-                    yield return new WaitForSeconds(10.0f);
                     // 生成の処理
                     //spawnPoint = new Transform[targetsNumber];
 
-
-                    Debug.Log("ｇはいおｆｄ");
                     Instantiate(prefab, spawnPoint[Random.Range(0, spawnPoint.Length)].localPosition, Quaternion.identity);
 
                     // 25秒経つと敵は消滅
@@ -96,24 +91,9 @@ public class EnemyGenerator : MonoBehaviour
 
                 }
             }
-            else
-            {
-                // 最初だけ湧く位置固定。配列番号を指定してのinstansiateをする。
-                Instantiate(prefab, spawnPoint[5].localPosition, Quaternion.identity);
-
-                yield return new WaitForSeconds(25.0f);
-
-                isOneTime = true;
-
-            }
-
-            isDestroyEnemy = false;
         }
 
-
         StartCoroutine(EnemySpawnAndDestroy());
-
-
 
         yield break;
     }
