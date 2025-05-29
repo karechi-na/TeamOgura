@@ -20,6 +20,8 @@ public class PlayerController12 : MonoBehaviour
     [Header("Y軸回転")]
     private float yRotation = 0.0f;
 
+    public float halfHeight = 0.0f;
+
     private void Start()
     {
         //rayを飛ばす
@@ -29,7 +31,7 @@ public class PlayerController12 : MonoBehaviour
         if (Physics.Raycast(transform.position, Vector3.down, out hit, Mathf.Infinity))
         {
             //プレイヤーのサイズの半分の大きさ取得
-            float halfHeight = GetComponent<Collider>().bounds.extents.y;
+            halfHeight = GetComponent<Collider>().bounds.extents.y;
 
             //プレイヤーを地面に着地させる
             transform.position = new Vector3(transform.position.x,

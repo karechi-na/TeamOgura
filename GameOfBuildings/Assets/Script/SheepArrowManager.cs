@@ -29,6 +29,8 @@ public class SheepArrowManager : MonoBehaviour
         //羊が鳴いたら実行
         if (isSheepCry)
         {
+            //90度回転させる
+            transform.Rotate(0.0f, 90.0f, 0.0f);
             //マンホールタグをオブジェクトを探す
             GameObject manhole = GameObject.FindGameObjectWithTag("Manhole");
 
@@ -42,7 +44,13 @@ public class SheepArrowManager : MonoBehaviour
             Vector3 offset = direction.normalized * distanceFromPlayer;
 
             // 3. 矢印をプレイヤーの前方に配置
-            this.transform.position = playerVector.position + offset;
+            //this.transform.position = playerVector.position + offset;
+            // 3. 矢印をプレイヤーの前方に配置
+            Vector3 arrowPosition = playerVector.position + offset;
+            arrowPosition.y -= 0.5f; // Y座標を2.0下げる
+            this.transform.position = arrowPosition;
+
+
 
             // 4. ターゲットの方向を見る
             transform.LookAt(manhole.transform);
