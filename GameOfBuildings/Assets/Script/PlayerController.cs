@@ -27,6 +27,7 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] float maxStamina = 10.0f;
     [SerializeField] float stamina = 10.0f;
+    [SerializeField] SheepController sheepController;
     //private float stamina;
     private float currentSpeed;
     private bool canDash = false;
@@ -40,6 +41,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] public float maxMoveSpeed = 30.0f;
     public float maxDistance = 100.0f;
     public bool playerSquat;
+    public bool playerDeath = false;
     //bool isSquat=false;
 
     private bool isGrounded;
@@ -160,9 +162,15 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
+            playerDeath = true;
             // ゲームオーバーシーンの名前を入力したら完了
             //SceneManager.LoadScene("");
         }
     }
+
+    //private void OnCollisionEnter(Collision collision2)
+    //{
+
+    //}
 
 }

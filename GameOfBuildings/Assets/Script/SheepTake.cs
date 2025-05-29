@@ -1,0 +1,44 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class SeepTake:MonoBehaviour
+{
+    [SerializeField] private SheepController sheepController = null;
+    [SerializeField] private bool isGoal = false;
+
+    private void Update()
+    {
+        if(isGoal && sheepController.isChase)
+        {
+            SceneManager.LoadScene("BuildingsScene");
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            isGoal = true;
+        }
+    }
+
+    //private void OnCollisionEnter(Collision collision)
+    //{
+    //    if (collision.gameObject.CompareTag("Player"))//プレイヤーに当たったら
+    //    {
+    //        Debug.Log("クリア１");
+    //        //羊が付いてきている状態なら
+    //        if(TryGetComponent<SheepController>(out SheepController sheepController))
+    //        {
+    //            Debug.Log("クリア2");
+    //            if (sheepController.isAccompany)
+    //            {
+    //                Debug.Log("クリア3");//反応なし
+    //                SceneManager.LoadScene("BuildingsScene");
+    //            }
+    //            //Debug.Log("クリア2");//反応なし
+    //            //SceneManager.LoadScene("BuildingsScene");
+    //        }
+
+    //    }
+    //}
+}
