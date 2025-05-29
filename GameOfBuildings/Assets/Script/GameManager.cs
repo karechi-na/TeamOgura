@@ -22,6 +22,12 @@ public class GameManager : MonoBehaviour
     [Header("マンホールに向ける矢印管理スクリプト")]
     [SerializeField] private SheepArrowManager sheepArrowManager = null;
 
+    [Header("ビルのシーンで流れる音")]
+    [SerializeField] private AudioClip environmentalSound = null;
+
+    //オーディオソース
+    private AudioSource audioSource = null;
+
     //スクリプタブルオブジェクトの配列の表示させる最終番地を指定
     public int talkSetActive = 0;
 
@@ -52,6 +58,8 @@ public class GameManager : MonoBehaviour
 
         //マンホールに向き続ける矢印を非表示に
         manHoleArrow.SetActive(false);
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -92,7 +100,7 @@ public class GameManager : MonoBehaviour
         if ((direction = (manhole.position - player.position).sqrMagnitude) <= 3.0f)
         {
             Debug.Log("ついたよ");
-            //SceneManager.LoadScene("");
+            SceneManager.LoadScene("SewerScene");
         }
 
 
