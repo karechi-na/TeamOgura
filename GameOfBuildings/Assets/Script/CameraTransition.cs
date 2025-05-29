@@ -14,8 +14,8 @@ public class CameraTransition : MonoBehaviour
         //プレイヤーの子オブジェクトにする
         transform.SetParent(playerPosition);
 
-        //プレイヤーの後ろ側上部の位置に変更
-        transform.localPosition = new Vector3(0.0f, 2.0f, -4.0f);
+        //プレイヤーの位置に変更
+        transform.localPosition = new Vector3(0.0f, 0.0f, 0.0f);
 
         //常にプレイヤーの方を見るようにする
         transform.LookAt(playerPosition);
