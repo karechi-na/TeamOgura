@@ -25,6 +25,9 @@ public class GameManager : MonoBehaviour
     [Header("ビルのシーンで流れる音")]
     [SerializeField] private AudioClip environmentalSound = null;
 
+    [Header("下水道のゲームマネージャー")]
+    [SerializeField] private SewerGameManager sewerGameManager = null;
+
     //オーディオソース
     private AudioSource audioSource = null;
 
@@ -70,6 +73,8 @@ public class GameManager : MonoBehaviour
         //会話が終わったら
         if (isTalkProgress)
         {
+            //プレイヤーをy軸で-90度回転させる
+            //player.rotation = Quaternion.Euler(0.0f, -90.0f, 0.0f);
             //左クリックしたら会話UIを消す
             if (Input.GetMouseButtonDown(0))
             {
@@ -104,5 +109,9 @@ public class GameManager : MonoBehaviour
         }
 
 
+        //if ()
+        //{
+        //    player.transform.position = manhole.position + new Vector3(0.0f, 1.0f, 0.0f);
+        //}
     }
 }

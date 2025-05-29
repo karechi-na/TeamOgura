@@ -18,7 +18,7 @@ public class CameraTransition : MonoBehaviour
         transform.localPosition = new Vector3(0.0f, 0.0f, 0.0f);
 
         //í‚ÉƒvƒŒƒCƒ„[‚Ì•û‚ğŒ©‚é‚æ‚¤‚É‚·‚é
-        transform.LookAt(playerPosition);
+        //transform.LookAt(playerPosition);
     }
 
     // Update is called once per frame
