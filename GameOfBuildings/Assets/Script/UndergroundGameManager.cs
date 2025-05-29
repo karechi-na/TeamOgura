@@ -3,10 +3,15 @@ using UnityEngine;
 public class UnderGroundGameManager:MonoBehaviour
 {
     //ƒRƒ“ƒ|[ƒlƒ“ƒg‚É“o˜^
+    [Header("—r‚ğŒ©‚Â‚¯‚é")]
     [SerializeField]private bool findSheep=false;//—r‚ğŒ©‚Â‚¯‚½‚ç
+    [Header("“G‚ªoŒ»")]
     [SerializeField]private bool appearanceEnemy = false;//“G‚ªoŒ»
+    [Header("“G‚É“–‚½‚é")]
     [SerializeField]private bool enemyHit =false;//“G‚É“–‚½‚é
+    [Header("—r‚ğ˜A‚ê‚Ä’nã‚É–ß‚é")]
     [SerializeField] private bool returnConditions = false;//—r‚ğ˜A‚ê‚Äƒ}ƒ“ƒz[ƒ‹‚É–ß‚é
+    [SerializeField] SheepTake sheepTake;
 
     [SerializeField]private bool SceneTransition = false;
 
@@ -44,6 +49,10 @@ public class UnderGroundGameManager:MonoBehaviour
 
     private void ReturnConditions()
     {
-        returnConditions = true;
+        if(TryGetComponent(out SheepTake sheep)&& sheep.isGoal)
+        {
+            returnConditions = true;
+        }
+        
     }
 }

@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SeepTake:MonoBehaviour
+public class SheepTake:MonoBehaviour
 {
     [SerializeField] private SheepController sheepController = null;
-    [SerializeField] private bool isGoal = false;
+    [SerializeField] public bool isGoal = false;
 
     private void Update()
     {
