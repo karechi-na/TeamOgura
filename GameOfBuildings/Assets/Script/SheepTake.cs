@@ -5,12 +5,13 @@ public class SheepTake:MonoBehaviour
 {
     [SerializeField] private SheepController sheepController = null;
     [SerializeField] public bool isGoal = false;
+    public bool retun = false;
 
     private void Update()
     {
         if(isGoal && sheepController.isChase)
         {
-
+            retun = true;
             SceneManager.LoadScene("BuildingsScene");
         }
     }
