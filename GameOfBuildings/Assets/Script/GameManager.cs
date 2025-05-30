@@ -16,6 +16,9 @@ public class GameManager : MonoBehaviour
     [Header("プレイヤー")]
     [SerializeField] private Transform player = null;
 
+    [Header("ビル君の座標")]
+    [SerializeField] private Transform bill = null;
+
     [Header("マンホールの座標")]
     [SerializeField] private Transform manhole = null;
 
@@ -34,7 +37,7 @@ public class GameManager : MonoBehaviour
     //スクリプタブルオブジェクトの配列の表示させる最終番地を指定
     public int talkSetActive = 0;
 
-    private int nextTalkStart = 0;
+    public int nextTalkStart = 0;
 
     [Header("会話の中断を防ぐbool")]
     public bool isTalkProgress = false;
@@ -68,17 +71,16 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //if ()
+        //{
         //会話を進める
         characterFeed.SetActive(true);
         //会話が終わったら
         if (isTalkProgress)
         {
-            //プレイヤーをy軸で-90度回転させる
-            //player.rotation = Quaternion.Euler(0.0f, -90.0f, 0.0f);
             //左クリックしたら会話UIを消す
             if (Input.GetMouseButtonDown(0))
             {
-                Debug.Log("いいえぇぇぇ");
                 characterFeed.SetActive(false);
                 conversations.text = "";
 
@@ -101,17 +103,31 @@ public class GameManager : MonoBehaviour
             }
         }
         direction = (manhole.position - player.position).magnitude;
-        
+
         if ((direction = (manhole.position - player.position).sqrMagnitude) <= 3.0f)
         {
-            Debug.Log("ついたよ");
             SceneManager.LoadScene("SewerScene");
         }
-
+        //}
 
         //if ()
         //{
-        //    player.transform.position = manhole.position + new Vector3(0.0f, 1.0f, 0.0f);
+        //マンホールの位置から再開
+        player.transform.position = manhole.position + new Vector3(0.0f, 1.0f, 0.0f);
+        //ビル君へのベクトルの長さを測る
+        Vector3 billDirection = bill.position - player.position;
+        //ビル君との距離が一定値以下なら実行
+        if (billDirection.x <= 3.0f || billDirection.z <= 3.0f)
+        {
+            //プレイヤーの動きを止める
+            isPlayerMove = false;
+            //ビル君との会話の最終番地を指定
+            talkSetActive = 8;
+            //ビル君の方向を向く
+            transform.LookAt(bill.position);
+            //ビル君との会話を開始
+            characterFeed.SetActive(true);
+        }
         //}
     }
 }
