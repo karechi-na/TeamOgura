@@ -8,18 +8,24 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TitleScene.unity
     guid: bbbc8f81bb8179e4d8fbf4f4691f1ce3
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/ChihiroDemoScene.unity
     guid: 04dc77218aa7ef644a04548dbffcd998
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1
     path: Assets/Scenes/BuildingsScene.unity
     guid: 9fa64a1a64d51e5498980815b47016e6
   - enabled: 1
+    path: Assets/Scenes/TestStageScene.unity
+    guid: ca02b06c4cf41a0418a516c39b983d18
+  - enabled: 0
     path: Assets/Scenes/SewerScene.unity
     guid: 90022dfa15b97334f8d86d60bf12500d
+  - enabled: 1
+    path: Assets/Scenes/GameOverScene.unity
+    guid: a492427de47735a4080f06a05155cbc6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
   m_UseUCBPForAssetBundles: 0

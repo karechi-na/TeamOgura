@@ -10,6 +10,7 @@ public class SheepTake:MonoBehaviour
     {
         if(isGoal && sheepController.isChase)
         {
+
             SceneManager.LoadScene("BuildingsScene");
         }
     }

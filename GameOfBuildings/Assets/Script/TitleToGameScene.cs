@@ -14,6 +14,6 @@ public class TitleToGameScene : MonoBehaviour
     public void OnClicck()
     {
         Debug.Log("‰Ÿ‚³‚ê‚Ä‚é‚£‚£‚£");
-        SceneManager.LoadScene("ChihiroDemoScene");
+        SceneManager.LoadScene("BuildingsScene");
     }
 }
