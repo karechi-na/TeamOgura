@@ -1878,7 +1878,7 @@ GameObject:
   - component: {fileID: 3960511347899671324}
   m_Layer: 0
   m_Name: Base mesh MonsterMutant7 skin1
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

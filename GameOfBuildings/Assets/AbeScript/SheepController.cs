@@ -4,7 +4,8 @@ using UnityEngine.AI;
 public class SheepController : MonoBehaviour
 {
     [SerializeField] private Transform player = null;
-    [SerializeField] private bool isChase = false;
+    [SerializeField] public bool isChase = false;
+    [SerializeField] public bool isAccompany = false;//プレイヤーに付いていく範囲にイルカの判定
     [SerializeField] public bool isFirstBattle = false;
     [SerializeField] public int firstBattleCount = 0;
     private NavMeshAgent navAgent = null;
@@ -31,6 +32,7 @@ public class SheepController : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             Debug.Log("Player Entered Sheep Trigger");
+            //Debug.Log(isChase);
             isChase = true;
 
             firstBattleCount++;
@@ -51,6 +53,15 @@ public class SheepController : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             isChase = false;
+        }
+    }
+
+    public void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            isAccompany = true;
+            Debug.Log(isAccompany);
         }
     }
 }

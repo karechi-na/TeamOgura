@@ -19,11 +19,11 @@ public class EnemyMove : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log($"5{transform.position}, {enemyController.GetDestination()}");
+        //Debug.Log($"5{transform.position}, {enemyController.GetDestination()}");
 
         var a = new Vector3(transform.position.x, 0.0f, transform.position.z);
         var b = new Vector3(enemyController.GetDestination().x, 0.0f, enemyController.GetDestination().z);
-        Debug.Log($"4{Vector3.Distance(a, b)}");
+        //Debug.Log($"4{Vector3.Distance(a, b)}");
 
         if (Vector3.Distance(a, b) < 1.5f)
         {
