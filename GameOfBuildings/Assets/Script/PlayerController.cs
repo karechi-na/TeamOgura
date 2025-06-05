@@ -5,8 +5,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using UnityEngine.UI;
 using DG.Tweening;
-//���Ⴊ�ޏ����v���C���[�Ɉڂ�
-//�킩��Ȃ������烁���o�[�ɕ���
 
 public class PlayerController : MonoBehaviour
 {
@@ -14,7 +12,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Vector3 defaultScele;
 
     [SerializeField] private Transform PlayerTransform;
-    [SerializeField] private Transform defaultTransform;
 
     [SerializeField] private Transform CameraTransform;
 
@@ -61,12 +58,13 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        
         Vector3 cameraForward = Camera.main.transform.forward;
         Vector3 cameraRight = Camera.main.transform.right;
         cameraForward.y = 0; // �㉺�̌X������
         cameraRight.y = 0;   // �㉺�̌X������
 
-        Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0.0f, Input.GetAxis("Vertical"));
+        Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0.0f, Input.GetAxis("Vertical"));//スティック入力をVector３に代入
 
         Quaternion horizontalRotation = Quaternion.AngleAxis(CameraTransform.eulerAngles.y, Vector3.up);
 
@@ -92,8 +90,10 @@ public class PlayerController : MonoBehaviour
             Debug.Log(playerSquat);
             if (playerSquat)
             {
+                Vector3 playerPosition = new Vector3(PlayerTransform.position.x, 0.34f, PlayerTransform.position.z);
                 playerScale = PlayerTransform.localScale;
                 playerScale.y = Mathf.Max(1.0f, playerScale.y - 1.0f); //しゃがむ（Y座標を下げる）
+                PlayerTransform.position = playerPosition;
                 PlayerTransform.localScale = playerScale;
                 direction *= defaultMoveSpeed;//しゃがんでいる時はダッシュできない
                 //Debug.Log(playerScale);
@@ -109,6 +109,7 @@ public class PlayerController : MonoBehaviour
 
                 playerScale = defaultScele;
                 playerScale.y = Mathf.Max(2.0f, playerScale.y + 1.0f);
+
                 PlayerTransform.localScale = playerScale;
             }
             if (Input.GetKey(KeyCode.LeftShift) && stamina > 0.0f && canDash)
@@ -164,7 +165,7 @@ public class PlayerController : MonoBehaviour
         {
             playerDeath = true;
             // ゲームオーバーシーンの名前を入力したら完了
-            //SceneManager.LoadScene("");
+            SceneManager.LoadScene("GameOverScene");
         }
     }
 

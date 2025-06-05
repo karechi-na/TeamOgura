@@ -31,7 +31,7 @@ public class UnderGroundGameManager:MonoBehaviour
         {
             if (sheepController.isAccompany)
             {
-                message.text = "入ったマンホールに戻る";
+                message.text = "入ったマンホールに戻る";//テキストの表示
                 findSheep = true;
             }
             else
