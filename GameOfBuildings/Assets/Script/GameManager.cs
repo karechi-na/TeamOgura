@@ -28,9 +28,6 @@ public class GameManager : MonoBehaviour
     [Header("ビルのシーンで流れる音")]
     [SerializeField] private AudioClip environmentalSound = null;
 
-    [Header("bool判定確認するために取得")]
-    [SerializeField] private SheepTake sheepTake = null;
-
     [Header("羊")]
     [SerializeField] private GameObject sheep = null;
 
