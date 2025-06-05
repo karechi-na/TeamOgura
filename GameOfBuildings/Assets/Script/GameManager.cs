@@ -28,8 +28,11 @@ public class GameManager : MonoBehaviour
     [Header("ビルのシーンで流れる音")]
     [SerializeField] private AudioClip environmentalSound = null;
 
-    [Header("下水道のゲームマネージャー")]
-    [SerializeField] private SewerGameManager sewerGameManager = null;
+    [Header("bool判定確認するために取得")]
+    [SerializeField] private SheepTake sheepTake = null;
+
+    [Header("羊")]
+    [SerializeField] private GameObject sheep = null;
 
     //オーディオソース
     private AudioSource audioSource = null;
@@ -106,28 +109,29 @@ public class GameManager : MonoBehaviour
 
         if ((direction = (manhole.position - player.position).sqrMagnitude) <= 3.0f)
         {
-            SceneManager.LoadScene("SewerScene");
+            SceneManager.LoadScene("TestStageScene");
         }
-        //}
 
-        //if ()
-        //{
-        //マンホールの位置から再開
-        player.transform.position = manhole.position + new Vector3(0.0f, 1.0f, 0.0f);
-        //ビル君へのベクトルの長さを測る
-        Vector3 billDirection = bill.position - player.position;
-        //ビル君との距離が一定値以下なら実行
-        if (billDirection.x <= 3.0f || billDirection.z <= 3.0f)
+        if (Singleton.instance.retun)
         {
+            //ビル君の位置から再開
+            player.transform.position = bill.position + new Vector3(-11.02f, 1.687f, 70);
+            ////ビル君へのベクトルの長さを測る
+            //Vector3 billDirection = bill.position - player.position;
+            ////ビル君との距離が一定値以下なら実行
+            //if (billDirection.x <= 3.0f || billDirection.z <= 3.0f)
+            //{
+
             //プレイヤーの動きを止める
             isPlayerMove = false;
             //ビル君との会話の最終番地を指定
             talkSetActive = 8;
+            sheep.SetActive(true);
             //ビル君の方向を向く
             transform.LookAt(bill.position);
             //ビル君との会話を開始
             characterFeed.SetActive(true);
+            //}
         }
-        //}
     }
 }
