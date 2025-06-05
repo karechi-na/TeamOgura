@@ -20,7 +20,7 @@ public class PlayerController12 : MonoBehaviour
     [SerializeField] private Transform bill = null;
 
     //Y軸回転
-    private float yRotation = 0.0f;
+    public float yRotation = 0.0f;
     //カメラのX軸回転（ピッチ）
     private float xRotation = 0.0f;
 
@@ -43,18 +43,32 @@ public class PlayerController12 : MonoBehaviour
                                              transform.position.z);
         }
         isOnly = true;
+
+        cameraTransform.rotation = transform.rotation;
     }
 
     void Update()
     {
         if (gameManager.isPlayerMove)
         {
-            if (isOnly)
-            {
-                transform.LookAt(bill);
-                Debug.Log("LookAt");
-                isOnly = false;
-            }
+            //if (isOnly)
+            //{
+            //    cameraTransform.Rotate(0.0f, -90.0f, 0.0f);
+            //    Debug.Log("LookAt");
+            //    isOnly = false;
+            //}
+
+            //isOnlyを使い一度だけ実行されるようにする
+            //if (isOnly)
+            //{
+            //    Debug.Log("カメラの位置をプレイヤーの位置に合わせる");
+            //    //カメラの位置をプレイヤーの位置に合わせる
+            //    cameraTransform.position = transform.position + new Vector3(0.0f, 1.5f, 0.0f);
+            //    //カメラの向きをプレイヤーの向きに合わせる
+            //    cameraTransform.rotation = transform.rotation;
+            //    isOnly = false;
+            //}
+
             //マウスのX方向の移動量を取得
             float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
             // マウスのY方向の移動量を取得

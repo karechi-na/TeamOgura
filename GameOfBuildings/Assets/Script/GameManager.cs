@@ -53,6 +53,8 @@ public class GameManager : MonoBehaviour
     //会話が終わったかの判定
     private bool isTalkEnd = false;
 
+    private bool hasRotated = false;    
+
     //仮の矢印表示条件
     private float time = 0.0f;
 
@@ -74,8 +76,6 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //if ()
-        //{
         //会話を進める
         characterFeed.SetActive(true);
         //会話が終わったら
@@ -95,6 +95,19 @@ public class GameManager : MonoBehaviour
         //会話UIが消えたら
         if (isTalkEnd)
         {
+            if (!hasRotated)
+            {
+                player.Rotate(0.0f, -90.0f, 0.0f);
+
+                // PlayerController12の参照を取得してyRotationも-90度分減算
+                PlayerController12 pc = player.GetComponent<PlayerController12>();
+                if (pc != null)
+                {
+                    pc.yRotation -= 90.0f;
+                }
+                hasRotated = true;
+            }
+            
             //プレイヤーが動かせるようになる
             isPlayerMove = true;
 
@@ -112,15 +125,11 @@ public class GameManager : MonoBehaviour
             SceneManager.LoadScene("TestStageScene");
         }
 
+        //地下から帰ってきた後の処理
         if (Singleton.instance.retun)
         {
             //ビル君の位置から再開
-            player.transform.position = bill.position + new Vector3(-11.02f, 1.687f, 70);
-            ////ビル君へのベクトルの長さを測る
-            //Vector3 billDirection = bill.position - player.position;
-            ////ビル君との距離が一定値以下なら実行
-            //if (billDirection.x <= 3.0f || billDirection.z <= 3.0f)
-            //{
+            player.transform.position = new Vector3(-11.02f, 1.687f, 70);
 
             //プレイヤーの動きを止める
             isPlayerMove = false;
@@ -131,7 +140,6 @@ public class GameManager : MonoBehaviour
             transform.LookAt(bill.position);
             //ビル君との会話を開始
             characterFeed.SetActive(true);
-            //}
         }
     }
 }
