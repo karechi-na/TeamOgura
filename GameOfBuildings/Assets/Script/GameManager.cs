@@ -137,6 +137,8 @@ public class GameManager : MonoBehaviour
             transform.LookAt(bill.position);
             //ビル君との会話を開始
             characterFeed.SetActive(true);
+
+            SceneManager.LoadScene("ClearScene");
         }
     }
 }
