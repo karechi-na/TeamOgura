@@ -11404,7 +11404,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sheepController: {fileID: 2025401820}
   isGoal: 0
-  retun: 0
 --- !u!65 &421509131
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -36433,7 +36432,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1277623574
 RectTransform:
   m_ObjectHideFlags: 0
@@ -40117,7 +40116,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sheepController: {fileID: 2025401820}
   isGoal: 0
-  retun: 0
 --- !u!1001 &1394322275
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59142,15 +59140,15 @@ PrefabInstance:
       objectReference: {fileID: 2025401820}
     - target: {fileID: 4094239102791601462, guid: 42610b6fee03ae548b842901a8ec1aed, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 140.4
+      value: 22.76
       objectReference: {fileID: 0}
     - target: {fileID: 4094239102791601462, guid: 42610b6fee03ae548b842901a8ec1aed, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.35
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4094239102791601462, guid: 42610b6fee03ae548b842901a8ec1aed, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -66.71
+      value: 2.8
       objectReference: {fileID: 0}
     - target: {fileID: 4094239102791601462, guid: 42610b6fee03ae548b842901a8ec1aed, type: 3}
       propertyPath: m_LocalRotation.w
