@@ -16,6 +16,9 @@ public class GameManager : MonoBehaviour
     [Header("プレイヤー")]
     [SerializeField] private Transform player = null;
 
+    [Header("ビル君の座標")]
+    [SerializeField] private Transform bill = null;
+
     [Header("マンホールの座標")]
     [SerializeField] private Transform manhole = null;
 
@@ -25,8 +28,11 @@ public class GameManager : MonoBehaviour
     [Header("ビルのシーンで流れる音")]
     [SerializeField] private AudioClip environmentalSound = null;
 
-    [Header("下水道のゲームマネージャー")]
-    [SerializeField] private SewerGameManager sewerGameManager = null;
+    [Header("bool判定確認するために取得")]
+    [SerializeField] private SheepTake sheepTake = null;
+
+    [Header("羊")]
+    [SerializeField] private GameObject sheep = null;
 
     //オーディオソース
     private AudioSource audioSource = null;
@@ -34,7 +40,7 @@ public class GameManager : MonoBehaviour
     //スクリプタブルオブジェクトの配列の表示させる最終番地を指定
     public int talkSetActive = 0;
 
-    private int nextTalkStart = 0;
+    public int nextTalkStart = 0;
 
     [Header("会話の中断を防ぐbool")]
     public bool isTalkProgress = false;
@@ -46,6 +52,8 @@ public class GameManager : MonoBehaviour
 
     //会話が終わったかの判定
     private bool isTalkEnd = false;
+
+    private bool hasRotated = false;    
 
     //仮の矢印表示条件
     private float time = 0.0f;
@@ -73,12 +81,9 @@ public class GameManager : MonoBehaviour
         //会話が終わったら
         if (isTalkProgress)
         {
-            //プレイヤーをy軸で-90度回転させる
-            //player.rotation = Quaternion.Euler(0.0f, -90.0f, 0.0f);
             //左クリックしたら会話UIを消す
             if (Input.GetMouseButtonDown(0))
             {
-                Debug.Log("いいえぇぇぇ");
                 characterFeed.SetActive(false);
                 conversations.text = "";
 
@@ -90,6 +95,19 @@ public class GameManager : MonoBehaviour
         //会話UIが消えたら
         if (isTalkEnd)
         {
+            if (!hasRotated)
+            {
+                player.Rotate(0.0f, -90.0f, 0.0f);
+
+                // PlayerController12の参照を取得してyRotationも-90度分減算
+                PlayerController12 pc = player.GetComponent<PlayerController12>();
+                if (pc != null)
+                {
+                    pc.yRotation -= 90.0f;
+                }
+                hasRotated = true;
+            }
+            
             //プレイヤーが動かせるようになる
             isPlayerMove = true;
 
@@ -101,17 +119,27 @@ public class GameManager : MonoBehaviour
             }
         }
         direction = (manhole.position - player.position).magnitude;
-        
+
         if ((direction = (manhole.position - player.position).sqrMagnitude) <= 3.0f)
         {
-            Debug.Log("ついたよ");
-            SceneManager.LoadScene("SewerScene");
+            SceneManager.LoadScene("TestStageScene");
         }
 
+        //地下から帰ってきた後の処理
+        if (Singleton.instance.retun)
+        {
+            //ビル君の位置から再開
+            player.transform.position = new Vector3(-11.02f, 1.687f, 70);
 
-        //if ()
-        //{
-        //    player.transform.position = manhole.position + new Vector3(0.0f, 1.0f, 0.0f);
-        //}
+            //プレイヤーの動きを止める
+            isPlayerMove = false;
+            //ビル君との会話の最終番地を指定
+            talkSetActive = 8;
+            sheep.SetActive(true);
+            //ビル君の方向を向く
+            transform.LookAt(bill.position);
+            //ビル君との会話を開始
+            characterFeed.SetActive(true);
+        }
     }
 }

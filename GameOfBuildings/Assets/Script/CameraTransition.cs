@@ -11,6 +11,7 @@ public class CameraTransition : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        transform.rotation = Quaternion.Euler(0.0f, -90.0f, 0.0f);
         //プレイヤーの子オブジェクトにする
         transform.SetParent(playerPosition);
 
