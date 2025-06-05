@@ -11185,8 +11185,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 4663824c0345a10429eb25f399022924, type: 2}
-  m_sharedMaterial: {fileID: 7293562535564441284, guid: 4663824c0345a10429eb25f399022924, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ca34ebbb06f3afc41bb9c58cf47366f4, type: 2}
+  m_sharedMaterial: {fileID: 7293562535564441284, guid: ca34ebbb06f3afc41bb9c58cf47366f4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11404,6 +11404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sheepController: {fileID: 2025401820}
   isGoal: 0
+  retun: 0
 --- !u!65 &421509131
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -40028,7 +40029,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -40116,6 +40117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sheepController: {fileID: 2025401820}
   isGoal: 0
+  retun: 0
 --- !u!1001 &1394322275
 PrefabInstance:
   m_ObjectHideFlags: 0

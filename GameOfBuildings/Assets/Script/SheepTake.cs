@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class SheepTake:MonoBehaviour
 {
-    [SerializeField] private SheepController sheepController = null;
+    [SerializeField] private SheepController sheepController;
     [SerializeField] public bool isGoal = false;
     //public bool retun = false;
 
@@ -19,6 +19,7 @@ public class SheepTake:MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
+            Debug.Log("hit");
             isGoal = true;
         }
     }

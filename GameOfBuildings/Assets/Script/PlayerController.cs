@@ -14,7 +14,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Vector3 defaultScele;
 
     [SerializeField] private Transform PlayerTransform;
-    [SerializeField] private Transform defaultTransform;
 
     [SerializeField] private Transform CameraTransform;
 
@@ -66,7 +65,7 @@ public class PlayerController : MonoBehaviour
         cameraForward.y = 0; // �㉺�̌X������
         cameraRight.y = 0;   // �㉺�̌X������
 
-        Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0.0f, Input.GetAxis("Vertical"));
+        Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0.0f, Input.GetAxis("Vertical"));//スティック入力をVector３に代入
 
         Quaternion horizontalRotation = Quaternion.AngleAxis(CameraTransform.eulerAngles.y, Vector3.up);
 
@@ -164,7 +163,7 @@ public class PlayerController : MonoBehaviour
         {
             playerDeath = true;
             // ゲームオーバーシーンの名前を入力したら完了
-            //SceneManager.LoadScene("");
+            SceneManager.LoadScene("GameOverScene");
         }
     }
 
