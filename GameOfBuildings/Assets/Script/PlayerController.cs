@@ -5,8 +5,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using UnityEngine.UI;
 using DG.Tweening;
-//���Ⴊ�ޏ����v���C���[�Ɉڂ�
-//�킩��Ȃ������烁���o�[�ɕ���
 
 public class PlayerController : MonoBehaviour
 {
@@ -60,6 +58,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        
         Vector3 cameraForward = Camera.main.transform.forward;
         Vector3 cameraRight = Camera.main.transform.right;
         cameraForward.y = 0; // �㉺�̌X������
@@ -91,8 +90,10 @@ public class PlayerController : MonoBehaviour
             Debug.Log(playerSquat);
             if (playerSquat)
             {
+                Vector3 playerPosition = new Vector3(PlayerTransform.position.x, 0.34f, PlayerTransform.position.z);
                 playerScale = PlayerTransform.localScale;
                 playerScale.y = Mathf.Max(1.0f, playerScale.y - 1.0f); //しゃがむ（Y座標を下げる）
+                PlayerTransform.position = playerPosition;
                 PlayerTransform.localScale = playerScale;
                 direction *= defaultMoveSpeed;//しゃがんでいる時はダッシュできない
                 //Debug.Log(playerScale);
@@ -108,6 +109,7 @@ public class PlayerController : MonoBehaviour
 
                 playerScale = defaultScele;
                 playerScale.y = Mathf.Max(2.0f, playerScale.y + 1.0f);
+
                 PlayerTransform.localScale = playerScale;
             }
             if (Input.GetKey(KeyCode.LeftShift) && stamina > 0.0f && canDash)
