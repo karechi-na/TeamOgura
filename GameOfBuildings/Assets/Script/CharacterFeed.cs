@@ -39,7 +39,7 @@ public class CharacterFeed: MonoBehaviour
 
     void Start()
     {
-        talkCount = gameManager.nextTalkStart;
+        talkCount = Singleton.instance.nextTalkStart;
 
         //•¶Žš—ñ‚ð•¶Žš”z—ñ‚É•ÏŠ·
         stringConversion = talkScriptableObject.conversationGroup[talkCount].ToCharArray();

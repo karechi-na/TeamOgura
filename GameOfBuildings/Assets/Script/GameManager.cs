@@ -37,8 +37,6 @@ public class GameManager : MonoBehaviour
     //スクリプタブルオブジェクトの配列の表示させる最終番地を指定
     public int talkSetActive = 0;
 
-    public int nextTalkStart = 0;
-
     [Header("会話の中断を防ぐbool")]
     public bool isTalkProgress = false;
 
@@ -84,7 +82,7 @@ public class GameManager : MonoBehaviour
                 characterFeed.SetActive(false);
                 conversations.text = "";
 
-                nextTalkStart = talkSetActive;
+                Singleton.instance.nextTalkStart = talkSetActive;
                 isTalkEnd = true;
             }
         }

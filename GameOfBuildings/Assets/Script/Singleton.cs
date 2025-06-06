@@ -6,6 +6,8 @@ public class Singleton : MonoBehaviour
 
     public bool retun  = false;
 
+    public int nextTalkStart = 0;
+
     private void Awake()
     {
         if (instance == null)
