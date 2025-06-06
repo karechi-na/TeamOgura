@@ -6694,7 +6694,7 @@ Transform:
   m_GameObject: {fileID: 235450030}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 192.16684, y: -1.0899963, z: -84.29001}
+  m_LocalPosition: {x: 192.16684, y: -1.17, z: -84.29001}
   m_LocalScale: {x: 17.286503, y: 1, z: 10.950004}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -49145,7 +49145,7 @@ MonoBehaviour:
   appearanceEnemy: 0
   enemyHit: 0
   returnConditions: 0
-  sheepTake: {fileID: 421509130}
+  sheepTake: {fileID: 1391449253}
   sheepController: {fileID: 2025401820}
   SceneTransition: 0
   message: {fileID: 394045082}
@@ -55824,7 +55824,7 @@ Transform:
   m_GameObject: {fileID: 1886894805}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
-  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalPosition: {x: 0, y: 3, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
