@@ -13,7 +13,7 @@ public class ToTitleSceneTransition : MonoBehaviour
     void Update()
     {
         //クリア画面からタイトルさ行くだ
-        if (Input.anyKeyDown)
+        if (Input.GetKeyDown(KeyCode.Return))
         {
             SceneManager.LoadScene("TitleScene");
         }
