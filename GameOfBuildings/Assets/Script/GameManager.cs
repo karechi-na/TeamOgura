@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
     //会話が終わったかの判定
     private bool isTalkEnd = false;
 
-    private bool hasRotated = false;    
+    private bool hasRotated = false;
 
     //仮の矢印表示条件
     private float time = 0.0f;
@@ -71,57 +71,58 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //会話を進める
-        characterFeed.SetActive(true);
-        //会話が終わったら
-        if (isTalkProgress)
+        if (!Singleton.instance.retun)
         {
-            //左クリックしたら会話UIを消す
-            if (Input.GetMouseButtonDown(0))
+            //会話を進める
+            characterFeed.SetActive(true);
+            //会話が終わったら
+            if (isTalkProgress)
             {
-                characterFeed.SetActive(false);
-                conversations.text = "";
-
-                Singleton.instance.nextTalkStart = talkSetActive;
-                isTalkEnd = true;
-            }
-        }
-
-        //会話UIが消えたら
-        if (isTalkEnd)
-        {
-            if (!hasRotated)
-            {
-                player.Rotate(0.0f, -90.0f, 0.0f);
-
-                // PlayerController12の参照を取得してyRotationも-90度分減算
-                PlayerController12 pc = player.GetComponent<PlayerController12>();
-                if (pc != null)
+                //左クリックしたら会話UIを消す
+                if (Input.GetMouseButtonDown(0))
                 {
-                    pc.yRotation -= 90.0f;
+                    characterFeed.SetActive(false);
+                    conversations.text = "";
+
+                    Singleton.instance.nextTalkStart = talkSetActive;
+                    isTalkEnd = true;
                 }
-                hasRotated = true;
             }
-            
-            //プレイヤーが動かせるようになる
-            isPlayerMove = true;
 
-            time += Time.deltaTime;
-            //条件を満たしたら羊が鳴いて矢印が表示
-            if (time >= 5.0f)
+            //会話UIが消えたら
+            if (isTalkEnd)
             {
-                manHoleArrow.SetActive(true);
+                if (!hasRotated)
+                {
+                    player.Rotate(0.0f, -90.0f, 0.0f);
+
+                    // PlayerController12の参照を取得してyRotationも-90度分減算
+                    PlayerController12 pc = player.GetComponent<PlayerController12>();
+                    if (pc != null)
+                    {
+                        pc.yRotation -= 90.0f;
+                    }
+                    hasRotated = true;
+                }
+
+                //プレイヤーが動かせるようになる
+                isPlayerMove = true;
+
+                time += Time.deltaTime;
+                //条件を満たしたら羊が鳴いて矢印が表示
+                if (time >= 5.0f)
+                {
+                    manHoleArrow.SetActive(true);
+                }
+            }
+            direction = (manhole.position - player.position).magnitude;
+
+            if ((direction = (manhole.position - player.position).sqrMagnitude) <= 3.0f)
+            {
+                SceneManager.LoadScene("TestStageScene");
             }
         }
-        direction = (manhole.position - player.position).magnitude;
-
-        if ((direction = (manhole.position - player.position).sqrMagnitude) <= 3.0f)
-        {
-            SceneManager.LoadScene("TestStageScene");
-        }
-
-        //地下から帰ってきた後の処理
-        if (Singleton.instance.retun)
+        else
         {
             //ビル君の位置から再開
             player.transform.position = new Vector3(-11.02f, 1.687f, 70);
