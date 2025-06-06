@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SheepTake:MonoBehaviour
+public class SheepTake : MonoBehaviour
 {
     [SerializeField] private SheepController sheepController;
     [SerializeField] public bool isGoal = false;
@@ -9,7 +9,7 @@ public class SheepTake:MonoBehaviour
 
     private void Update()
     {
-        if(isGoal && sheepController.isChase)
+        if (isGoal && sheepController.isChase)
         {
             Singleton.instance.retun = true;
             SceneManager.LoadScene("BuildingsScene");
@@ -21,6 +21,14 @@ public class SheepTake:MonoBehaviour
         {
             Debug.Log("hit");
             isGoal = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            isGoal = false;
         }
     }
 

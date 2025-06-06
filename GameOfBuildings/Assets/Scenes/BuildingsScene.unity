@@ -5174,7 +5174,7 @@ MonoBehaviour:
   manhole: {fileID: 247243655}
   sheepArrowManager: {fileID: 473382555}
   environmentalSound: {fileID: 8300000, guid: ca1bee5aa398eec4a85e293a74cb4a7f, type: 3}
-  sheep: {fileID: 0}
+  sheep: {fileID: 1779709987}
   talkSetActive: 0
   nextTalkStart: 0
   isTalkProgress: 0
@@ -6055,6 +6055,7 @@ GameObject:
   - component: {fileID: 1528646528}
   - component: {fileID: 1528646527}
   - component: {fileID: 1528646526}
+  - component: {fileID: 1528646529}
   m_Layer: 0
   m_Name: player
   m_TagString: Untagged
@@ -6125,6 +6126,29 @@ Transform:
   - {fileID: 1225188558}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!136 &1528646529
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1528646525}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.26
+  m_Height: 1.87
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.23, z: 0}
 --- !u!1 &1559722214
 GameObject:
   m_ObjectHideFlags: 0

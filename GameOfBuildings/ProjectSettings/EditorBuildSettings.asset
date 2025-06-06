@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOverScene.unity
     guid: a492427de47735a4080f06a05155cbc6
+  - enabled: 1
+    path: Assets/Scenes/ClearScene.unity
+    guid: 4680ce4d5028dc442bac16436327c9e0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
   m_UseUCBPForAssetBundles: 0

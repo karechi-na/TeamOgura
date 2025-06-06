@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
     //会話が終わったかの判定
     private bool isTalkEnd = false;
 
-    private bool hasRotated = false;    
+    private bool hasRotated = false;
 
     //仮の矢印表示条件
     private float time = 0.0f;
@@ -102,7 +102,7 @@ public class GameManager : MonoBehaviour
                 }
                 hasRotated = true;
             }
-            
+
             //プレイヤーが動かせるようになる
             isPlayerMove = true;
 
