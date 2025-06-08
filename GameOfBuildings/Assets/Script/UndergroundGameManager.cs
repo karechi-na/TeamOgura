@@ -39,6 +39,11 @@ public class UnderGroundGameManager:MonoBehaviour
                 message.text = "—r‚ðŒ©‚Â‚¯‚é";
             }
 
+            if (sheepController.isChase==false)
+            {
+                message.text = "‚Í‚®‚ê‚½";
+            }
+
             if (sheepTake != null)
             {
                 if (sheepTake.isGoal)

@@ -133,5 +133,13 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    public void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            isLookPlayer = false;
+        }
+    }
+
 
 }

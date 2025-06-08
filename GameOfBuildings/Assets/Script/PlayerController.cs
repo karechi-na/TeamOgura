@@ -159,15 +159,16 @@ public class PlayerController : MonoBehaviour
     }
 
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Enemy"))
         {
             playerDeath = true;
             // ゲームオーバーシーンの名前を入力したら完了
             SceneManager.LoadScene("GameOverScene");
         }
     }
+
 
     //private void OnCollisionEnter(Collision collision2)
     //{
