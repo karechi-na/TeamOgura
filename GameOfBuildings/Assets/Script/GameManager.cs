@@ -137,7 +137,7 @@ public class GameManager : MonoBehaviour
             //ビル君との会話を開始
             characterFeed.SetActive(true);
 
-            SceneManager.LoadScene("ClearScene");
+            //SceneManager.LoadScene("BuildingsScene");//この処理があるとバグる
         }
     }
 }
