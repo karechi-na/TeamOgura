@@ -52,13 +52,9 @@ public class EnemyController : MonoBehaviour
             Destroy(gameObject);
         }
 
+        // プレイヤーを見つけた時、プレイヤーを追いかける
+        agent.SetDestination(player.position);
 
-        if (isLookPlayer)
-        {
-            // プレイヤーを見つけた時、プレイヤーを追いかける
-            agent.SetDestination(player.position);
-
-        }
     }
 
     /// <summary>
@@ -85,9 +81,17 @@ public class EnemyController : MonoBehaviour
     /// </summary>
     private void CreateInOrderDestination()
     {
-        // プレイヤーを見つけていないとき、目的地に向かって俳諧する処理(順番通り)
-        if (!isLookPlayer)
+        if (isLookPlayer)
         {
+            Debug.Log("あ");
+
+            // プレイヤーを見つけた時、プレイヤーを追いかける
+            agent.SetDestination(player.position);
+
+        }
+        else
+        {
+            // プレイヤーを見つけていないとき、目的地に向かって俳諧する処理(順番通り)
 
             if (order < targets.Length - 1)
             {
