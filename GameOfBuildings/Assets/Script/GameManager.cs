@@ -59,6 +59,8 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        isTalkProgress = false;
+
         //最初のビルとの会話で表示させる文の数
         talkSetActive = 4;
 
@@ -137,7 +139,11 @@ public class GameManager : MonoBehaviour
             //ビル君との会話を開始
             characterFeed.SetActive(true);
 
-            //SceneManager.LoadScene("BuildingsScene");//この処理があるとバグる
+            if (isTalkProgress)
+            {
+                SceneManager.LoadScene("ClearScene");
+            }
+
         }
     }
 }
