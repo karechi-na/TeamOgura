@@ -33,17 +33,12 @@ public class EnemyController : MonoBehaviour
 
     [SerializeField] private float deathTime = 0.0f;
 
-
-
-
-    void Start()
+    private void Start()
     {
-        Debug.Log("5");
         SetDestination(transform.position);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         deathTime -= Time.deltaTime;
 
@@ -69,8 +64,6 @@ public class EnemyController : MonoBehaviour
         }
         else if (route == Route.random)
         {
-
-            Debug.Log("1");
             // ランダム
             CreateRandomDestination();
         }
@@ -83,11 +76,8 @@ public class EnemyController : MonoBehaviour
     {
         if (isLookPlayer)
         {
-            Debug.Log("あ");
-
             // プレイヤーを見つけた時、プレイヤーを追いかける
             agent.SetDestination(player.position);
-
         }
         else
         {
@@ -111,8 +101,6 @@ public class EnemyController : MonoBehaviour
     /// </summary>
     private void CreateRandomDestination()
     {
-        Debug.Log("2");
-
         // ランダムの処理
         int num = Random.Range(0, targets.Length);
         SetDestination(new Vector3(targets[num].transform.position.x, 0, targets[num].transform.position.z));

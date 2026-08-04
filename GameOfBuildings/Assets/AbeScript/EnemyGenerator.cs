@@ -6,8 +6,6 @@ using UnityEngine.UIElements;
 
 public class EnemyGenerator : MonoBehaviour
 {
-
-
     [SerializeField] private EnemyController enemyController = null;
     [SerializeField] private SheepController sheepController = null;
     [SerializeField] private GameObject prefab = null;
@@ -25,18 +23,11 @@ public class EnemyGenerator : MonoBehaviour
     [SerializeField] private bool isWait2 = false;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        Debug.Log("“G¶¬ŠJn");
         StartCoroutine(EnemySpawnAndDestroy());
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
 
     private IEnumerator EnemySpawnAndDestroy()
     {
@@ -49,7 +40,6 @@ public class EnemyGenerator : MonoBehaviour
         {
             targetsNumber = 0;
         }
-
 
         yield return new WaitForSeconds(10.0f);
 
@@ -80,8 +70,6 @@ public class EnemyGenerator : MonoBehaviour
                 if (distance >= 10.0f)
                 {
                     // ¶¬‚Ìˆ—
-                    //spawnPoint = new Transform[targetsNumber];
-
                     Instantiate(prefab, spawnPoint[Random.Range(0, spawnPoint.Length)].localPosition, Quaternion.identity);
 
                     // 25•bŒo‚Â‚Æ“G‚ÍÁ–Å
